@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.0 Spielstand als Datei sichern und aus einer Datei laden – für Webspiele ohne Konto und ohne Server.
+ * @plugindesc v1.1 Spielstand als Datei sichern und aus einer Datei laden – für Webspiele ohne Konto und ohne Server.
  * @author F. Heyne (mit Claude)
  *
  * @param menuText
@@ -45,6 +45,13 @@
  * Die Datei passt nur zu dem Spiel, aus dem sie stammt (Vergleich der
  * Spiel-ID aus System.json). Nach Änderungen an Karten die versionId in
  * System.json ändern – dann lädt MZ beim Fortsetzen die Karte neu.
+ *
+ * Sicherer Punkt: MZ stellt die Figur nach so einer Aktualisierung auf ihre
+ * alten Koordinaten. Wurde die Karte umgebaut, kann dort eine Wand sein.
+ * Steht in der Notiz der Karte <sicher:x,y>, setzt das Plugin die Figur beim
+ * ersten Laden nach einer Aktualisierung an diesen Punkt (meist der Eingang).
+ * Das gilt für „Fortsetzen“ und für „Aus Datei laden“. Karten ohne die Notiz
+ * verhalten sich wie bisher.
  *
  * Beide Dialoge sind echte HTML-Schaltflächen über dem Spiel: Dateiauswahl
  * und Download brauchen in Browsern (vor allem auf Tablets) einen direkten
@@ -359,6 +366,27 @@
           $gameSystem.onBeforeSave();
           DataManager.saveGame(id).catch(() => 0);
         }
+      }
+    }
+  };
+
+  // ---------- Sicherer Punkt nach einer Spielaktualisierung ----------
+  const _Scene_Load_reloadMapIfUpdated = Scene_Load.prototype.reloadMapIfUpdated;
+  Scene_Load.prototype.reloadMapIfUpdated = function () {
+    const updated = $gameSystem.versionId() !== $dataSystem.versionId;
+    _Scene_Load_reloadMapIfUpdated.call(this);
+    if (updated) $gameTemp._sdfSafePoint = true;
+  };
+
+  const _Game_Player_performTransfer = Game_Player.prototype.performTransfer;
+  Game_Player.prototype.performTransfer = function () {
+    _Game_Player_performTransfer.call(this);
+    if ($gameTemp._sdfSafePoint) {
+      $gameTemp._sdfSafePoint = false;
+      const note = ($dataMap && $dataMap.meta && $dataMap.meta.sicher) || "";
+      const m = /^\s*(\d+)\s*,\s*(\d+)\s*$/.exec(String(note));
+      if (m && $gameMap.isValid(Number(m[1]), Number(m[2]))) {
+        this.locate(Number(m[1]), Number(m[2]));
       }
     }
   };
