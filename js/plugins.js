@@ -4,5 +4,7 @@ var $plugins =
 [
 {"name":"AequoriaMath","status":true,"description":"v1.3 Aequoria – Gleichungs-Lernsystem (Kl. 7): Waage-Aufgaben mit gestuften Hilfen (Zech), Schrittwahl, Kristall-Lohn, Energie.","parameters":{}},
 {"name":"SpielstandDatei","status":true,"description":"v1.0 Spielstand als Datei sichern und aus einer Datei laden – für Webspiele ohne Konto und ohne Server.","parameters":{"menuText":"Als Datei sichern","titleText":"Aus Datei laden","filePrefix":"Aequoria","fileExt":"txt"}},
-{"name":"GrafikOhneBeschleunigung","status":true,"description":"v1.0 Startet das Spiel auch in Browsern ohne Grafikbeschleunigung (statt „Failed to initialize graphics.“).","parameters":{}}
+{"name":"GrafikOhneBeschleunigung","status":true,"description":"v1.0 Startet das Spiel auch in Browsern ohne Grafikbeschleunigung (statt „Failed to initialize graphics.“).","parameters":{}},
+{"name":"BildschirmFuellen","status":true,"description":"v1.0 Das Spielbild füllt das Browserfenster, statt klein in der Mitte zu stehen.","parameters":{}},
+{"name":"BilderAlsJpg","status":true,"description":"v1.0 Lädt ausgewählte Bilder als JPG statt PNG (kleinere Dateien, kürzere Ladezeit).","parameters":{"bilder":"titles1/Aequoria"}}
 ];
