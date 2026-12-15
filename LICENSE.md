@@ -91,10 +91,9 @@ THIS FONT IS PROVIDED "AS IS" WITHOUT WARRANTY.“ Archivierte Seite des
 Projekts:
 https://web.archive.org/web/20201115065906/https://mplus-fonts.osdn.jp/about-en.html
 
-## 4. Nur im Originalprojekt: gekauftes Material
+## 4. Gekauftes Material
 
-Im privaten Originalprojekt liegt außerdem das gekaufte Paket „Sci-Fi and
-Modern Tileset“ (`img/tilesets/SciFiModern*`), [Copyright](C) Yeaka,
-Herausgeber KOMODO Co., Ltd. Das Spiel verwendet es nicht. Es gehört nicht
-zur Webfassung und darf nicht weitergegeben werden; die Bedingungen liegen im
-Originalprojekt unter `_lizenzen/`.
+Das Spiel enthält kein gekauftes Material. Ein Kachelpaket, das früher
+unbenutzt im privaten Originalprojekt lag („Sci-Fi and Modern Tileset“,
+[Copyright](C) Yeaka, Herausgeber KOMODO Co., Ltd.), ist am 15.12.2026 aus
+dem Projekt entfernt worden; zur Webfassung hat es nie gehört.

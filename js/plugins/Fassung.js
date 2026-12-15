@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.1 Webspiel übersteht Aktualisierungen: Fassungsprüfung, Neuladen mit gesichertem Spielstand, Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“.
+ * @plugindesc v1.2 Webspiel übersteht Aktualisierungen: Fassungsprüfung, Neuladen mit gesichertem Spielstand, Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“.
  * @author F. Heyne, mit KI-Unterstützung (Claude Code)
  *
  * @param fassung
@@ -11,6 +11,11 @@
  * @desc Nicht von Hand ändern: scripts/fassung.py setzt die Zahl hier und in fassung.json gleich.
  * @type number
  * @default 0
+ *
+ * @param version
+ * @text Version für die Spieler
+ * @desc Nicht von Hand ändern: scripts/fassung.py setzt sie (vorn große Umbauten, hinten jede andere Änderung, die live geht). Steht als „v3.0“ im Titelbild.
+ * @default
  *
  * @param datei
  * @text Datei mit der Fassung auf dem Server
@@ -44,27 +49,34 @@
  * @default true
  *
  * @param titel
- * @text Fassung auf dem Titelbild zeigen
- * @desc Kleine Zeile unten rechts („Fassung 3 · 15.12.2026“).
+ * @text Version auf dem Titelbild zeigen
+ * @desc Kleine Zeile unten rechts („v3.0“), ohne Tagesdatum.
  * @type boolean
  * @default true
  *
  * @param zusatz
  * @text Zusatz in der Titelzeile
- * @desc Steht in derselben Zeile hinter Fassung und Datum, etwa der Lizenzhinweis („© 2026 F. Heyne · CC BY-NC-SA 4.0“). Leer = kein Zusatz.
+ * @desc Steht in derselben Zeile hinter der Version, etwa der Lizenzhinweis („© 2026 F. Heyne · CC BY-NC-SA 4.0“). Leer = kein Zusatz.
  * @default
  *
  * @help
  * Für Spiele, die als Webseite laufen und geändert werden, während schon
  * jemand spielt. Neben index.html liegt eine kleine Datei fassung.json:
  *
- *   { "fassung": 3, "datum": "15.12.2026",
+ *   { "fassung": 5, "version": "3.0", "datum": "15.12.2026",
  *     "neu": [ { "fassung": 3, "text": "Kleine Gegner laufen dir nach." } ] }
  *
- * Die Zahl steht auch im Parameter „fassung“ dieses Plugins. Beide setzt
- * scripts/fassung.py bei jeder Veröffentlichung:
+ * „fassung“ ist ein Zähler, der bei jeder Veröffentlichung um 1 steigt; an
+ * ihm erkennen laufende Spiele und Spielstände, dass es etwas Neues gibt.
+ * „version“ ist die Angabe für Menschen (vX.Y): vorn zählt bei großen
+ * Umbauten hoch, hinten bei jeder anderen Änderung, die live geht. Beide
+ * stehen auch in den Parametern dieses Plugins und werden von
+ * scripts/fassung.py bei jeder Veröffentlichung gesetzt:
  *
  *   python scripts/fassung.py . neu "Text für die Spieler"
+ *   python scripts/fassung.py . neu --gross "Text für die Spieler"
+ *
+ * Im Titelbild steht nur die Version (kein Tagesdatum).
  *
  * Was das Plugin tut:
  *
@@ -99,7 +111,8 @@
  * das Plugin nichts. Kein Plugin-Befehl. Reihenfolge: beliebig, Plugins
  * mit Umstellschritten danach.
  *
- * Zum Nachsehen in der Konsole: Fassung.eigene, Fassung.zustand.
+ * Zum Nachsehen in der Konsole: Fassung.eigene, Fassung.version,
+ * Fassung.zustand.
  */
 
 var Fassung = (() => {
@@ -107,6 +120,7 @@ var Fassung = (() => {
 
   const P = PluginManager.parameters("Fassung");
   const EIGENE = Math.max(0, Number(P.fassung || 0));
+  const VERSION = String(P.version || "").trim();
   const DATEI = String(P.datei || "fassung.json");
   const INTERVALL = Math.max(30, Number(P.intervall || 120)) * 1000;
   const HINWEIS = String(
@@ -469,15 +483,14 @@ var Fassung = (() => {
     });
   }
 
-  // ---------- Fassung und Zusatz (Lizenzhinweis) auf dem Titelbild ----------
+  // ---------- Version und Zusatz (Lizenzhinweis) auf dem Titelbild ----------
   const _Scene_Title_createForeground = Scene_Title.prototype.createForeground;
   Scene_Title.prototype.createForeground = function() {
     _Scene_Title_createForeground.call(this);
     const teile = [];
-    if (TITEL && EIGENE > 0) {
-      const j = zustand.server;
-      teile.push("Fassung " + EIGENE + (j && j.fassung === EIGENE && j.datum ? " · " + j.datum : ""));
-    }
+    // nur die Version, kein Tagesdatum; ohne Version (ältere Projekte) der Zähler
+    if (TITEL && VERSION) teile.push("v" + VERSION);
+    else if (TITEL && EIGENE > 0) teile.push("Fassung " + EIGENE);
     if (ZUSATZ) teile.push(ZUSATZ);
     if (!teile.length) return;
     const bild = new Bitmap(Graphics.width, 24);
@@ -492,5 +505,5 @@ var Fassung = (() => {
     this.addChild(zeile);
   };
 
-  return { eigene: EIGENE, netz: NETZ, zustand, schritt, schritte, hole, faellig, umstellen, neuigkeiten };
+  return { eigene: EIGENE, version: VERSION, netz: NETZ, zustand, schritt, schritte, hole, faellig, umstellen, neuigkeiten };
 })();
