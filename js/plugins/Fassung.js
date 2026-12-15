@@ -3,8 +3,8 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.0 Webspiel übersteht Aktualisierungen: Fassungsprüfung, Neuladen mit gesichertem Spielstand, Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“.
- * @author F. Heyne
+ * @plugindesc v1.1 Webspiel übersteht Aktualisierungen: Fassungsprüfung, Neuladen mit gesichertem Spielstand, Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“.
+ * @author F. Heyne, mit KI-Unterstützung (Claude Code)
  *
  * @param fassung
  * @text Fassung dieser Dateien
@@ -48,6 +48,11 @@
  * @desc Kleine Zeile unten rechts („Fassung 3 · 15.12.2026“).
  * @type boolean
  * @default true
+ *
+ * @param zusatz
+ * @text Zusatz in der Titelzeile
+ * @desc Steht in derselben Zeile hinter Fassung und Datum, etwa der Lizenzhinweis („© 2026 F. Heyne · CC BY-NC-SA 4.0“). Leer = kein Zusatz.
+ * @default
  *
  * @help
  * Für Spiele, die als Webseite laufen und geändert werden, während schon
@@ -111,6 +116,7 @@ var Fassung = (() => {
   const HOECHSTENS = Math.max(1, Number(P.hoechstens || 5));
   const WEITER = String(P.weiter || "true") === "true";
   const TITEL = String(P.titel || "true") === "true";
+  const ZUSATZ = String(P.zusatz || "").trim();
   const NETZ = EIGENE > 0 && !Utils.isNwjs() && /^https?:$/.test(location.protocol);
 
   const FRISCH = 20000; // so lange gilt eine Abfrage vor einem Kartenwechsel als frisch
@@ -463,20 +469,24 @@ var Fassung = (() => {
     });
   }
 
-  // ---------- Fassung auf dem Titelbild ----------
+  // ---------- Fassung und Zusatz (Lizenzhinweis) auf dem Titelbild ----------
   const _Scene_Title_createForeground = Scene_Title.prototype.createForeground;
   Scene_Title.prototype.createForeground = function() {
     _Scene_Title_createForeground.call(this);
-    if (!TITEL || EIGENE <= 0) return;
-    const j = zustand.server;
-    const datum = j && j.fassung === EIGENE && j.datum ? " · " + j.datum : "";
+    const teile = [];
+    if (TITEL && EIGENE > 0) {
+      const j = zustand.server;
+      teile.push("Fassung " + EIGENE + (j && j.fassung === EIGENE && j.datum ? " · " + j.datum : ""));
+    }
+    if (ZUSATZ) teile.push(ZUSATZ);
+    if (!teile.length) return;
     const bild = new Bitmap(Graphics.width, 24);
     bild.fontFace = $gameSystem.mainFontFace();
-    bild.fontSize = 14;
-    bild.textColor = "rgba(255,255,255,0.75)";
-    bild.outlineColor = "rgba(0,0,0,0.6)";
-    bild.outlineWidth = 3;
-    bild.drawText("Fassung " + EIGENE + datum, 0, 0, Graphics.width - 10, 24, "right");
+    bild.fontSize = 15;
+    bild.textColor = "rgba(255,255,255,0.92)";
+    bild.outlineColor = "rgba(0,0,0,0.8)";
+    bild.outlineWidth = 4;
+    bild.drawText(teile.join(" · "), 0, 0, Graphics.width - 10, 24, "right");
     const zeile = new Sprite(bild);
     zeile.y = Graphics.height - 26;
     this.addChild(zeile);

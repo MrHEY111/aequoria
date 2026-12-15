@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Startet das Spiel auch in Browsern ohne Grafikbeschleunigung (statt „Failed to initialize graphics.“).
- * @author F. Heyne (mit Claude)
+ * @author F. Heyne, mit KI-Unterstützung (Claude Code)
  *
  * @help
  * Ist im Browser die Grafikbeschleunigung ausgeschaltet oder gesperrt (zum

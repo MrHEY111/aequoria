@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Aequoria – Schmiede mit zwei Linien, Waagekünste, Ansagen vor schweren Schlägen, späte Wut, Tipp nach einer Niederlage.
- * @author F. Heyne
+ * @author F. Heyne, mit KI-Unterstützung (Claude Code)
  * @base AequoriaMath
  * @orderAfter AequoriaMath
  *
