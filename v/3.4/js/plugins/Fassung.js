@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v2.1 Webspiel in Versionsordnern: neue Version greift beim nächsten Start (ohne Neuladen, Hinweis nur auf Wunsch), Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“, Titelbefehl „Lizenz und Mitwirkende“.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param fassung
  * @text Fassung dieser Dateien

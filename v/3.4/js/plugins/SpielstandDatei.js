@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.1 Spielstand als Datei sichern und aus einer Datei laden – für Webspiele ohne Konto und ohne Server.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param menuText
  * @text Menüpunkt (im Spiel)

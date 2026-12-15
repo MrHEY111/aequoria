@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Das Spielbild füllt das Browserfenster, statt klein in der Mitte zu stehen.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @help
  * Im Browser am Computer zeigt MZ das Spiel ab Werk in seiner festen Größe

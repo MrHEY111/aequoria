@@ -1,7 +1,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.4 Aequoria – Gleichungs-Lernsystem (Kl. 7): Waage-Aufgaben mit gestuften Hilfen (Zech), vier Auftragsarten, Schrittwahl, Kristall-Lohn, Energie, Waage-Anzeige.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @help
  * Plugin-Commands:
