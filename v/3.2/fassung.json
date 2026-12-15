@@ -1,6 +1,6 @@
 {
-  "fassung": 5,
-  "version": "3.0",
+  "fassung": 7,
+  "version": "3.2",
   "datum": "15.12.2026",
   "neu": [
     {
@@ -14,10 +14,6 @@
     {
       "fassung": 1,
       "text": "Libra lehrt dich Waagekünste, und in der Schmiede wählst du zwischen Klinge und Stab."
-    },
-    {
-      "fassung": 2,
-      "text": "Titelbild und Abspann nennen jetzt, wer am Spiel mitgewirkt hat."
     },
     {
       "fassung": 3,
