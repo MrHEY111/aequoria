@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
     <head>
         <meta charset="UTF-8">
         <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7,10 +7,36 @@
         <meta name="viewport" content="user-scalable=no">
         <link rel="icon" href="icon/icon.png" type="image/png">
         <link rel="apple-touch-icon" href="icon/icon.png">
-        <link rel="stylesheet" type="text/css" href="css/game.css">
         <title>Aequoria und die Große Waage</title>
+        <style>
+            html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+            #spiel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+        </style>
     </head>
-    <body style="background-color: black">
-        <script type="text/javascript" src="js/main.js"></script>
+    <body>
+        <iframe id="spiel" title="Aequoria und die Große Waage" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+        <noscript><p style="color:#fff">Dieses Spiel braucht JavaScript.</p></noscript>
+        <script>
+        // Startseite (scripts/fassung.py veroeffentlichen schreibt sie). Sie fragt version.json
+        // ohne Zwischenspeicher ab und zeigt das Spiel aus dem Ordner der aktuellen Version.
+        // Eine laufende Sitzung bleibt in ihrem Ordner; eine neue Version greift beim
+        // naechsten Laden dieser Seite. STAND gilt, wenn version.json nicht zu holen ist.
+        (function () {
+            "use strict";
+            var STAND = {"ordner": "v/3.1", "version": "3.1"};
+            var rahmen = document.getElementById("spiel");
+            function starte(j) {
+                var ordner = String((j && j.ordner) || STAND.ordner).replace(/\/+$/, "");
+                rahmen.src = ordner + "/index.html" + location.search + location.hash;
+            }
+            rahmen.addEventListener("load", function () {
+                try { rahmen.contentWindow.focus(); } catch (e) { /* gleichgueltig */ }
+            });
+            if (!window.fetch || !/^https?:$/.test(location.protocol)) return starte(STAND);
+            fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(starte, function () { starte(STAND); });
+        })();
+        </script>
     </body>
 </html>
