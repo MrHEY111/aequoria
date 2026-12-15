@@ -1,5 +1,5 @@
 {
-  "fassung": 2,
+  "fassung": 3,
   "datum": "15.12.2026",
   "neu": [
     {
@@ -17,6 +17,10 @@
     {
       "fassung": 2,
       "text": "Titelbild und Abspann nennen jetzt, wer am Spiel mitgewirkt hat."
+    },
+    {
+      "fassung": 3,
+      "text": "Gegner zeigen im Kampf jetzt einen Lebensbalken. Bei den vier starken Gegnern steht er oben, mit Zahl."
     }
   ]
 }
