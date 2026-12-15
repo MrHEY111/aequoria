@@ -1,6 +1,6 @@
 {
-  "fassung": 6,
-  "version": "3.1",
+  "fassung": 8,
+  "version": "3.3",
   "datum": "15.12.2026",
   "neu": [
     {
@@ -14,10 +14,6 @@
     {
       "fassung": 1,
       "text": "Libra lehrt dich Waagekünste, und in der Schmiede wählst du zwischen Klinge und Stab."
-    },
-    {
-      "fassung": 2,
-      "text": "Titelbild und Abspann nennen jetzt, wer am Spiel mitgewirkt hat."
     },
     {
       "fassung": 3,
@@ -34,14 +30,6 @@
     {
       "fassung": 4,
       "text": "Schmiede, Rechenstube und dein Zuhause sind neu eingerichtet."
-    },
-    {
-      "fassung": 6,
-      "text": "Neue Versionen starten jetzt erst, wenn du die Seite neu lädst. Wer gerade spielt, wird nicht mehr unterbrochen."
-    },
-    {
-      "fassung": 6,
-      "text": "Auf dem Titelbild führt „Lizenz und Mitwirkende“ zu allen Lizenzen."
     }
   ]
 }

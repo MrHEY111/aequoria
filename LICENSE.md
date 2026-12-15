@@ -18,21 +18,25 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de
 | Geschichte, Texte, Aufgaben, Didaktik | F. Heyne |
 | Datenbank (Gegner, Ausrüstung, Künste, Werte) und Ereignisse | F. Heyne |
 | Karten: die Anordnung (die Kacheln selbst sind Material von RPG Maker MZ, Abschnitt 2) | F. Heyne |
-| Plugins `AequoriaMath`, `AequoriaKampf`, `AequoriaUmstellung`, `SpielstandDatei`, `Fassung`, `GegnerSicht`, `GegnerBalken`, `ZonenStimmung`, `BildschirmFuellen`, `BilderAlsJpg`, `GrafikOhneBeschleunigung` (`js/plugins/`) | F. Heyne, mit KI-Unterstützung (Claude Code) |
-| Werkzeuge unter `scripts/` (nur im Originalprojekt) | F. Heyne, mit KI-Unterstützung (Claude Code) |
-| Titelbild `img/titles1/Aequoria.png` und `.jpg` (enthält kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung (Claude Code) |
-| Große Waage `img/characters/!$GrosseWaage.png`, Tafel `img/characters/!$Tafel.png`, Nebel `img/pictures/Nebel.png` (mit eigenen Skripten gezeichnet, enthalten kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung (Claude Code) |
+| Plugins `AequoriaMath`, `AequoriaKampf`, `AequoriaUmstellung`, `SpielstandDatei`, `Fassung`, `GegnerSicht`, `GegnerBalken`, `ZonenStimmung`, `BildschirmFuellen`, `BilderAlsJpg`, `GrafikOhneBeschleunigung` (`js/plugins/`) | F. Heyne, mit KI-Unterstützung |
+| Werkzeuge unter `scripts/` (nur im Originalprojekt) | F. Heyne, mit KI-Unterstützung |
+| Titelbild `img/titles1/Aequoria.png` und `.jpg` (enthält kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung |
+| Große Waage `img/characters/!$GrosseWaage.png`, Tafel `img/characters/!$Tafel.png`, Nebel `img/pictures/Nebel.png` (mit eigenen Skripten gezeichnet, enthalten kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung |
 
 Erlaubt ist: nutzen, weitergeben und anpassen, wenn der Urheber genannt wird,
 nichts davon verkauft oder sonst kommerziell verwendet wird und Angepasstes
 unter derselben Lizenz weitergegeben wird.
 
+Das Spiel ist grundsätzlich Eigentum von F. Heyne. F. Heyne kann es
+grundsätzlich entgeltlich oder unentgeltlich vertreiben. Material von RPG Maker
+MZ und die übrigen Fremdteile bleiben Eigentum ihrer Urheber; ihre Bedingungen
+erlauben die Weitergabe als Teil des Spiels, auch gegen Entgelt.
+
 Namensnennung, zum Beispiel: „Aequoria und die Große Waage“ von F. Heyne,
 CC BY-NC-SA 4.0, https://mrhey111.github.io/aequoria/
 
-„Mit KI-Unterstützung (Claude Code)“ heißt: Der Teil ist zusammen mit dem
-KI-Werkzeug Claude Code entstanden; Vorgaben, Auswahl und Prüfung stammen von
-F. Heyne.
+„Mit KI-Unterstützung“ heißt: Der Teil ist zusammen mit einem KI-Werkzeug
+entstanden; Vorgaben, Auswahl und Prüfung stammen von F. Heyne.
 
 ## 2. Material von RPG Maker MZ (ausgenommen, nicht unter CC)
 
@@ -40,7 +44,8 @@ Dieses Spiel wurde mit RPG Maker MZ erstellt.
 
 ©Gotcha Gotcha Games Inc./YOJI OJIMA 2020
 
-RPG MAKER ist eine Marke oder eingetragene Marke von Gotcha Gotcha Games Inc.
+RPG MAKER is a registered trademark or trademark owned by Gotcha Gotcha Games Inc.
+(Deutsch: RPG MAKER ist eine Marke oder eingetragene Marke von Gotcha Gotcha Games Inc.)
 
 Die Rechte an diesem Material liegen bei Gotcha Gotcha Games Inc. Es gelten
 die Lizenzbedingungen von RPG Maker MZ:

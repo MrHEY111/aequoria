@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Gegner zeigen im Kampf einen Balken: klein unter dem Bild, für markierte Gegner breit oben mit Name und Zahl.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param notiz
  * @text Notiz für den großen Balken

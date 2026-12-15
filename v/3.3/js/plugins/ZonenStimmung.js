@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Stimmung je Zone einer Karte: Bildschirmtönung, Nebel, einmaliges Ereignis beim Betreten; dazu eingeblendetes Flüstern ohne Textfenster.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param dauer
  * @text Übergang der Tönung in Bildern

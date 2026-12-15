@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Aequoria – Umstellschritte für Spielstände aus älteren Fassungen (braucht Fassung.js davor).
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  * @base Fassung
  * @orderAfter Fassung
  *

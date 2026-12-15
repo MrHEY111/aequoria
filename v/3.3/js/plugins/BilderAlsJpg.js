@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Lädt ausgewählte Bilder als JPG statt PNG (kleinere Dateien, kürzere Ladezeit).
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param bilder
  * @text Bilder als JPG

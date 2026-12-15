@@ -3,8 +3,8 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v2.0 Webspiel in Versionsordnern: neue Version greift beim nächsten Start (nur ein Hinweis), Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“, Titelbefehl „Lizenz und Mitwirkende“.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @plugindesc v2.1 Webspiel in Versionsordnern: neue Version greift beim nächsten Start (ohne Neuladen, Hinweis nur auf Wunsch), Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“, Titelbefehl „Lizenz und Mitwirkende“.
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param fassung
  * @text Fassung dieser Dateien
@@ -35,8 +35,8 @@
  *
  * @param hinweis
  * @text Hinweis auf eine neue Version
- * @desc Erscheint einmal oben im Bild und verschwindet von selbst. \n trennt Zeilen.
- * @default Neue Version verfügbar – sie startet beim nächsten Neuladen.\nVorher speichern.
+ * @desc Leer (Vorgabe) = kein Hinweis und keine Abfrage. Sonst erscheint der Text einmal oben im Bild, etwa „Neue Version verfügbar – sie startet beim nächsten Neuladen.\nVorher speichern.“ \n trennt Zeilen.
+ * @default
  *
  * @param ueberschrift
  * @text Überschrift der Neuigkeiten
@@ -95,12 +95,13 @@
  *
  * Was das Plugin tut:
  *
- * 1. Auf dem Titelbild und bei jedem Kartenwechsel fragt es den Zeiger ab,
- *    höchstens alle drei Minuten. Gibt es eine neuere Fassung, erscheint
- *    einmal oben im Bild ein Hinweis (verschwindet nach einigen Sekunden oder
- *    auf Antippen). Sonst ändert sich nichts: Die Sitzung lädt weiter alles
- *    aus ihrem eigenen Ordner. Abgefragt wird nur die eigene Datei auf dem
- *    eigenen Server.
+ * 1. Die Sitzung lädt alles aus ihrem eigenen Ordner; das Plugin lädt nie
+ *    neu. Spieler erfahren vom Update nichts (Entscheidung des Nutzers vom
+ *    15.12.2026). Nur wenn der Parameter „hinweis“ einen Text hat, fragt es
+ *    auf dem Titelbild und bei Kartenwechseln höchstens alle drei Minuten den
+ *    Zeiger ab und zeigt bei einer neueren Fassung einmal oben im Bild den
+ *    Text (verschwindet nach einigen Sekunden oder auf Antippen). Abgefragt
+ *    wird dann nur die eigene Datei auf dem eigenen Server.
  * 2. Jeder Spielstand merkt sich seine Fassung. Wird ein älterer Stand
  *    geladen, laufen die Umstellschritte, die seither dazugekommen sind, und
  *    auf der Karte erscheint einmal ein Fenster mit den Neuigkeiten aus der
@@ -144,9 +145,7 @@ var Fassung = (() => {
   const DATEI = String(P.datei || "fassung.json");
   const ZEIGER = String(P.zeiger || "version.json");
   const INTERVALL = Math.max(60, Number(P.intervall || 180)) * 1000;
-  const HINWEIS = String(
-    P.hinweis || "Neue Version verfügbar – sie startet beim nächsten Neuladen.\\nVorher speichern."
-  ).replace(/\\n/g, "\n");
+  const HINWEIS = String(P.hinweis || "").trim().replace(/\\n/g, "\n"); // leer = kein Hinweis
   const KOPF = String(P.ueberschrift || "Neu seit deinem letzten Spiel:");
   const HOECHSTENS = Math.max(1, Number(P.hoechstens || 5));
   const TITEL = String(P.titel || "true") === "true";
@@ -207,7 +206,7 @@ var Fassung = (() => {
   }
 
   function pruefen(sofort) {
-    if (!NETZ || zustand.gezeigt) return Promise.resolve(null);
+    if (!NETZ || !HINWEIS || zustand.gezeigt) return Promise.resolve(null);
     if (!sofort && Date.now() - zustand.versucht < INTERVALL) return Promise.resolve(null);
     return hole(4000).then(j => {
       if (zustand.neue > EIGENE && !zustand.gezeigt) zeigeHinweis();

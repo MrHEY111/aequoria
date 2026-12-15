@@ -4,7 +4,7 @@
 /*:
  * @target MZ
  * @plugindesc v1.0 Gegner auf der Karte bemerken die Spielfigur in Sichtweite, erschrecken kurz und verfolgen sie; nach einigen Feldern geben sie auf.
- * @author F. Heyne, mit KI-Unterstützung (Claude Code)
+ * @author F. Heyne, mit KI-Unterstützung
  *
  * @param sichtweite
  * @text Sichtweite in Feldern
