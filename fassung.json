@@ -1,5 +1,5 @@
 {
-  "fassung": 3,
+  "fassung": 4,
   "datum": "15.12.2026",
   "neu": [
     {
@@ -21,6 +21,18 @@
     {
       "fassung": 3,
       "text": "Gegner zeigen im Kampf jetzt einen Lebensbalken. Bei den vier starken Gegnern steht er oben, mit Zahl."
+    },
+    {
+      "fassung": 4,
+      "text": "Das Dorf ist größer geworden: Auf dem Dorfplatz steht jetzt die Große Waage."
+    },
+    {
+      "fassung": 4,
+      "text": "Der Flüsterwald ist neu: verschlungene Wege, eine Abkürzung nach dem Sieg, und der Wald flüstert."
+    },
+    {
+      "fassung": 4,
+      "text": "Schmiede, Rechenstube und dein Zuhause sind neu eingerichtet."
     }
   ]
 }

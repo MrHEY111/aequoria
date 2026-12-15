@@ -18,9 +18,10 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de
 | Geschichte, Texte, Aufgaben, Didaktik | F. Heyne |
 | Datenbank (Gegner, Ausrüstung, Künste, Werte) und Ereignisse | F. Heyne |
 | Karten: die Anordnung (die Kacheln selbst sind Material von RPG Maker MZ, Abschnitt 2) | F. Heyne |
-| Plugins `AequoriaMath`, `AequoriaKampf`, `AequoriaUmstellung`, `SpielstandDatei`, `Fassung`, `GegnerSicht`, `GegnerBalken`, `BildschirmFuellen`, `BilderAlsJpg`, `GrafikOhneBeschleunigung` (`js/plugins/`) | F. Heyne, mit KI-Unterstützung (Claude Code) |
+| Plugins `AequoriaMath`, `AequoriaKampf`, `AequoriaUmstellung`, `SpielstandDatei`, `Fassung`, `GegnerSicht`, `GegnerBalken`, `ZonenStimmung`, `BildschirmFuellen`, `BilderAlsJpg`, `GrafikOhneBeschleunigung` (`js/plugins/`) | F. Heyne, mit KI-Unterstützung (Claude Code) |
 | Werkzeuge unter `scripts/` (nur im Originalprojekt) | F. Heyne, mit KI-Unterstützung (Claude Code) |
 | Titelbild `img/titles1/Aequoria.png` und `.jpg` (enthält kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung (Claude Code) |
+| Große Waage `img/characters/!$GrosseWaage.png`, Tafel `img/characters/!$Tafel.png`, Nebel `img/pictures/Nebel.png` (mit eigenen Skripten gezeichnet, enthalten kein Material von RPG Maker MZ) | F. Heyne, mit KI-Unterstützung (Claude Code) |
 
 Erlaubt ist: nutzen, weitergeben und anpassen, wenn der Urheber genannt wird,
 nichts davon verkauft oder sonst kommerziell verwendet wird und Angepasstes
