@@ -1,6 +1,6 @@
 /*:
  * @target MZ
- * @plugindesc v1.4 Aequoria – Gleichungs-Lernsystem (Kl. 7): Waage-Aufgaben mit gestuften Hilfen (Zech), vier Auftragsarten, Schrittwahl, Kristall-Lohn, Energie, Waage-Anzeige.
+ * @plugindesc v1.5 Aequoria – Gleichungs-Lernsystem (Kl. 7): Waage-Aufgaben mit gestuften Hilfen (Zech), vier Auftragsarten, Schrittwahl, Kristall-Lohn und Erfahrung, Energie, Waage-Anzeige.
  * @author F. Heyne, mit KI-Unterstützung
  *
  * @help
@@ -337,12 +337,37 @@
     return gv(V.TIER_BASE + tier) >= VOLL_BEZAHLT ? Math.max(1, Math.floor(voll / 2)) : voll;
   }
 
+  // Erfahrung je Auftrag (seit v1.5): Fünf Aufträge je Kapitel bringen dieselbe
+  // Stufe wie die Nebenkämpfe. Nach zehn Aufträgen einer Stufe wie beim Lohn nur
+  // noch die Hälfte, sonst ließe sich mit leichten Aufgaben beliebig hochstufen.
+  // Gerechnet in scripts/balance/erfahrung.js, das die Zeile hier ausliest.
+  const EP = { 1: 5, 2: 7, 3: 10, 4: 12 };
+
+  function auftragErfahrung(tier) {
+    const voll = EP[tier] || 0;
+    return gv(V.TIER_BASE + tier) >= VOLL_BEZAHLT ? Math.floor(voll / 2) : voll;
+  }
+
+  // Gibt die Erfahrung und liefert den Text zum Stufenaufstieg (leer = keiner)
+  function gibErfahrung(ep) {
+    const kim = $gameParty.leader();
+    if (!kim || !ep) return "";
+    const stufe = kim.level, konnte = kim.skills();
+    kim.changeExp(kim.currentExp() + ep, false);
+    if (kim.level <= stufe) return "";
+    AudioManager.playSe({ name: "Up1", volume: 80, pitch: 100, pan: 0 });
+    let txt = `\\C[3]Du bist jetzt auf Stufe ${kim.level}!\\C[0]\nAuch Rechnen macht stark.`;
+    for (const s of kim.skills().filter(s => !konnte.includes(s))) txt += `\nNeue Kunst: „${s.name}“.`;
+    return txt;
+  }
+
   function payReward(st) {
     const tier = st.eq.tier;
     const tierIdx = tier === 35 ? 3 : Math.min(tier, 4);
-    let pay = PAY[tier] || 1;
+    let pay = PAY[tier] || 1, ep = 0;
     if (st.auftrag) {
       pay = auftragLohn(tier);
+      ep = auftragErfahrung(tier);
       sv(V.TIER_BASE + tier, gv(V.TIER_BASE + tier) + 1);
     }
     let bonus = 0;
@@ -352,11 +377,11 @@
     const total = pay + bonus;
     $gameParty.gainItem($dataItems[CRYSTAL_ITEM], total);
     sv(V.CRYSTALS_EARNED, gv(V.CRYSTALS_EARNED) + total);
-    return { pay, bonus, total };
+    return { pay, bonus, total, ep, aufstieg: gibErfahrung(ep) };
   }
 
   function lohnText(r) {
-    let txt = `Libra zahlt dir \\C[14]${r.pay} Kristall${r.pay === 1 ? "" : "e"}\\C[0].`;
+    let txt = `Libra zahlt dir \\C[14]${r.pay} Kristall${r.pay === 1 ? "" : "e"}\\C[0]${r.ep ? `, dazu ${r.ep} Erfahrung` : ""}.`;
     if (r.bonus > 0) txt += `\n\\C[14]Serien-Bonus: +${r.bonus}!\\C[0] (${gv(V.STREAK)} richtige in Folge)`;
     return txt;
   }
@@ -1042,7 +1067,7 @@
     }
     if (st.mode === "vendor") {
       const r = payReward(st);
-      say([`\\C[3]Die Waage steht im Gleichgewicht!\\C[0] x = ${st.eq.x}\n${lohnText(r)}`]);
+      say([`\\C[3]Die Waage steht im Gleichgewicht!\\C[0] x = ${st.eq.x}\n${lohnText(r)}`].concat(r.aufstieg || []));
       if (st.auftrag) defer(() => auftragMenue(true));
     } else {
       if (st.successSwitchId > 0) $gameSwitches.setValue(st.successSwitchId, true);
@@ -1517,7 +1542,7 @@
         sp.setEquation(`x = ${st.eq.x}`, "Gleichgewicht!");
         sp.celebrate();
       }
-      say([`\\C[3]${t.fertig}\\C[0]\n${lohnText(r)}`]);
+      say([`\\C[3]${t.fertig}\\C[0]\n${lohnText(r)}`].concat(r.aufstieg || []));
       defer(() => auftragMenue(true));
     };
     if (vonWahl) defer(ende);
@@ -1690,7 +1715,7 @@
 
   // Schnittstelle für AequoriaKampf (Künste, Schmiede, Tipp) und für Tests
   window.AeqMath = {
-    say, defer, lohn: auftragLohn, offeneStufen, naechsteArt, baueAufgabe, starteAuftrag,
+    say, defer, lohn: auftragLohn, erfahrung: auftragErfahrung, EP, offeneStufen, naechsteArt, baueAufgabe, starteAuftrag,
     libraMenue, auftragMenue, VOLL_BEZAHLT, PAY,
     kristalle: () => $gameParty.numItems($dataItems[CRYSTAL_ITEM]),
     zahle: n => $gameParty.loseItem($dataItems[CRYSTAL_ITEM], n),

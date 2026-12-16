@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.0 Aequoria – Umstellschritte für Spielstände aus älteren Fassungen (braucht Fassung.js davor).
+ * @plugindesc v1.1 Aequoria – Umstellschritte für Spielstände aus älteren Fassungen (braucht Fassung.js davor).
  * @author F. Heyne, mit KI-Unterstützung
  * @base Fassung
  * @orderAfter Fassung
@@ -30,5 +30,28 @@
     $gameSelfSwitches.setValue([7, 6, "A"], false);
     $gameSelfSwitches.setValue([7, 6, "B"], false);
     return "zurückgestellt";
+  });
+
+  // Fassung 13 (16.12.2026). Der Wolkenturm hat drei Etagen: Großer Schemen und
+  // Turmtruhe stehen jetzt auf eigenen Karten (10 Windgalerie, 9 Bibliothek).
+  // Ihr Zustand zieht mit um. Wer im alten Turm gespeichert hat und den Großen
+  // Schemen schon besiegt hatte, kommt auf der Windgalerie heraus, alle anderen
+  // in der Eingangshalle (genauer Ort: Notiz <sicher:x,y> der Karte).
+  Fassung.schritt(13, "Wolkenturm mit drei Etagen", () => {
+    const umzug = [[[7, 6], [10, 1]], [[7, 7], [9, 1]]];
+    const getan = [];
+    for (const [alt, neu] of umzug) {
+      for (const ch of ["A", "B"]) {
+        if (!$gameSelfSwitches.value([...alt, ch])) continue;
+        $gameSelfSwitches.setValue([...neu, ch], true);
+        $gameSelfSwitches.setValue([...alt, ch], false);
+        getan.push(alt.join(",") + ch + " nach " + neu.join(",") + ch);
+      }
+    }
+    if ($gameMap.mapId() === 7 && ($gameSelfSwitches.value([10, 1, "A"]) || $gameSwitches.value(11))) {
+      $gameMap._mapId = 10; // Scene_Load lädt die Karte danach neu und setzt die Figur an den sicheren Punkt
+      getan.push("Figur auf der Windgalerie");
+    }
+    return getan.join("; ") || "nichts umzuziehen";
   });
 })();

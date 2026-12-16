@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.0 Aequoria – Schmiede mit zwei Linien, Waagekünste, Ansagen vor schweren Schlägen, späte Wut, Tipp nach einer Niederlage.
+ * @plugindesc v1.1 Aequoria – Schmiede mit zwei Linien, Waagekünste, Ansagen vor schweren Schlägen, späte Wut, Tipp nach einer Niederlage.
  * @author F. Heyne, mit KI-Unterstützung
  * @base AequoriaMath
  * @orderAfter AequoriaMath
@@ -283,10 +283,13 @@
   // ---------- Tipp nach einer Niederlage ----------
   // Je Gegner die Künste, die gegen genau ihn helfen, in der Reihenfolge des Nutzens.
   // stufe = Stufe, mit der die Rechnung (scripts/balance) an diesem Gegner rechnet; wer
-  // Nebenkämpfe auslässt und darunter liegt, bekommt zuerst diesen Hinweis.
+  // Nebenkämpfe und Aufträge auslässt und darunter liegt, bekommt zuerst diesen Hinweis.
+  // neben = Nebenkämpfe bis zu diesem Gegner: [Karte, Ereignis, Gegner].
+  const WOLF1 = [5, 5, 1], WOLF2 = [5, 6, 1];
+  const KRIECHER1 = [6, 5, 3], KRIECHER2 = [6, 6, 3], SCHEMEN = [7, 5, 5];
   const TIPPS = {
     2: {
-      akk: "die Knurrwurzel", stufe: 2, uebung: "die Schattenwölfe im Wald",
+      akk: "die Knurrwurzel", stufe: 2, neben: [WOLF1, WOLF2],
       kuenste: [
         [245, "Die Knurrwurzel schlägt hart. Mit „Verstimmen“ trifft sie fünf Runden lang schwächer."],
         [244, "Die Knurrwurzel hält viel aus. Der „Doppelhieb“ trifft sie zweimal in einer Runde."],
@@ -294,7 +297,7 @@
       ],
     },
     4: {
-      akk: "den Steinwächter", stufe: 3, uebung: "die Schattenwölfe im Wald und die Minenkriecher",
+      akk: "den Steinwächter", stufe: 3, neben: [WOLF1, WOLF2, KRIECHER1, KRIECHER2],
       kuenste: [
         [243, "Am Stein prallen Hiebe fast ab. Der „Waagschlag“ kümmert sich nicht um die Abwehr."],
         [245, "Mit „Verstimmen“ verlieren die Schläge des Wächters fünf Runden lang ein Viertel ihrer Wucht."],
@@ -302,7 +305,7 @@
       ],
     },
     7: {
-      akk: "den Großen Schemen", stufe: 4, uebung: "die Minenkriecher und den kleinen Turmschemen",
+      akk: "den Großen Schemen", stufe: 4, neben: [WOLF1, WOLF2, KRIECHER1, KRIECHER2, SCHEMEN],
       kuenste: [
         [245, "Der Große Schemen zaubert stark. „Verstimmen“ schwächt auch seine Zauber."],
         [248, "Mit dem „Ruhepol“ hältst du Hiebe und Zauber des Schemens viel besser aus."],
@@ -311,7 +314,7 @@
       ],
     },
     6: {
-      akk: "Malus", stufe: 4, uebung: "die kleineren Gegner in Wald, Mine und Turm",
+      akk: "Malus", stufe: 4, neben: [WOLF1, WOLF2, KRIECHER1, KRIECHER2, SCHEMEN],
       kuenste: [
         [246, "Wenn Malus zum Hieb ausholt, stell dein „Gegengewicht“ dagegen. Gegen den Fluch hilft Schutz."],
         [245, "„Verstimmen“ schwächt Malus' Hiebe und Flüche. Erneuere es, sobald es nachlässt."],
@@ -356,6 +359,25 @@
     return null;
   }
 
+  const anzahl = n => (n < ZAHL.length ? ZAHL[n] : String(n));
+
+  // „Löse noch drei Aufträge bei mir oder gewinne einen Nebenkampf …“: was bis zur Stufe des Gegners fehlt
+  function erfahrungsTipp(t) {
+    const fehlt = kim().expForLevel(t.stufe) - kim().currentExp();
+    const ep = Math.max(1, ...M().offeneStufen().map(s => M().erfahrung(s)));
+    const auftraege = Math.ceil(fehlt / ep);
+    let summe = 0, kaempfe = 0;
+    for (const [karte, ereignis, gegner] of t.neben.slice().reverse()) {
+      if (summe >= fehlt) break;
+      if ($gameSelfSwitches.value([karte, ereignis, "A"])) continue;       // schon besiegt
+      summe += $dataEnemies[gegner].exp;
+      kaempfe++;
+    }
+    const a = `${anzahl(auftraege)} ${auftraege === 1 ? "Auftrag" : "Aufträge"} bei mir`;
+    const k = summe >= fehlt ? ` oder gewinne ${anzahl(kaempfe)} ${kaempfe === 1 ? "Nebenkampf" : "Nebenkämpfe"}` : "";
+    return `Dir fehlt noch Erfahrung: Du bist erst auf Stufe ${kim().level}. Löse noch ${a}${k}, dann bist du auf Stufe ${t.stufe}.`;
+  }
+
   function tippBloecke(id) {
     id = id || $gameSystem._aeqTipp || 0;
     const genau = niederlagen(id) >= 3;
@@ -366,7 +388,7 @@
       return b;
     }
     if (t && kim().level < t.stufe) {
-      return [`Dir fehlt noch Erfahrung: Du bist erst auf Stufe ${kim().level}. Besiege ${t.uebung} – jeder Sieg macht dich stärker.`];
+      return [erfahrungsTipp(t)];
     }
     if (t) {
       for (const [sid, text] of t.kuenste) {
