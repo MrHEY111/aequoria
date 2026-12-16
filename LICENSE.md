@@ -27,6 +27,12 @@ Erlaubt ist: nutzen, weitergeben und anpassen, wenn der Urheber genannt wird,
 nichts davon verkauft oder sonst kommerziell verwendet wird und Angepasstes
 unter derselben Lizenz weitergegeben wird.
 
+**Hinweis für alle, die das Spiel weitergeben oder verändern:** Gib das Spiel
+nur als Ganzes weiter. Grafik, Musik und Technik von RPG Maker MZ dürfen nur im
+Spiel bleiben; sie herauszulösen oder einzeln weiterzugeben ist nicht erlaubt,
+auch nicht in veränderter Form. Für diese und die übrigen Fremdteile gelten die
+Bedingungen ihrer Urheber (Abschnitte 2 und 3).
+
 Das Spiel ist grundsätzlich Eigentum von F. Heyne. F. Heyne kann es
 grundsätzlich entgeltlich oder unentgeltlich vertreiben. Material von RPG Maker
 MZ und die übrigen Fremdteile bleiben Eigentum ihrer Urheber; ihre Bedingungen
