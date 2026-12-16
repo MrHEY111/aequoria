@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.0 Gegner auf der Karte bemerken die Spielfigur in Sichtweite, erschrecken kurz und verfolgen sie; nach einigen Feldern geben sie auf.
+ * @plugindesc v1.1 Gegner auf der Karte bemerken die Spielfigur in Sichtweite, erschrecken kurz und verfolgen sie; an der Grenze ihrer Heimatzone oder nach einigen Feldern geben sie auf.
  * @author F. Heyne, mit KI-Unterstützung
  *
  * @param sichtweite
@@ -47,6 +47,12 @@
  * @type boolean
  * @default true
  *
+ * @param heimwegDauer
+ * @text Längster Heimweg in Bildern
+ * @desc Kommt der Gegner in dieser Zeit nicht zum Heimatplatz (Weg verstellt), bleibt er, wo er ist.
+ * @type number
+ * @default 900
+ *
  * @help
  * Ein Ereignis mit der Notiz <sicht> oder <sicht:5> bemerkt die Spielfigur,
  * wenn sie höchstens so viele Felder entfernt ist und keine Wand dazwischen
@@ -62,6 +68,14 @@
  * Ereignis läuft oder ein Text offen ist, steht der Gegner still.
  * Nach jedem Seitenwechsel und beim Betreten der Karte bemerkt der Gegner
  * eine Sekunde lang nichts.
+ *
+ * Heimatzone (seit v1.1): Mit der Notiz <heimat:11> gehört der Gegner zur
+ * Region 11 der Karte (mehrere: <heimat:11,12>). Er bemerkt die Spielfigur
+ * nur, solange sie in dieser Zone steht, verlässt die Zone nie und bricht die
+ * Verfolgung ab, sobald die Spielfigur die Grenze überschreitet. Danach geht
+ * er zu seinem Heimatplatz zurück (dem Ort des Ereignisses im Editor). Ein-
+ * und Ausgänge, Siegel und Abkürzungen gehören in keine Heimatzone. Ohne die
+ * Notiz gilt nur die Entfernung wie bisher.
  *
  * Keine Plugin-Befehle. Gegner mit fester Richtung drehen sich nicht, sehen
  * aber rundum.
@@ -81,8 +95,9 @@
   const DAUER = zahl("dauer", 480);
   const PAUSE = zahl("pause", 180);
   const BLASE = String(P.sprechblase) !== "false";
+  const HEIMWEG = zahl("heimwegDauer", 900);
   const RUHE_NACH_SEITE = 60;
-  const RUHE = 0, SCHRECKEN = 1, JAGD = 2;
+  const RUHE = 0, SCHRECKEN = 1, JAGD = 2, HEIMGANG = 3;
 
   // Sichtweite des Ereignisses aus der Notiz, 0 = sieht nichts
   Game_Event.prototype.sichtweite = function() {
@@ -91,6 +106,30 @@
     if (m === undefined) return 0;
     const n = Number(m);
     return m !== true && n > 0 ? n : WEITE;
+  };
+
+  // Regionen der Heimatzone aus der Notiz, null = keine
+  Game_Event.prototype.heimat = function() {
+    const ev = this.event();
+    const m = ev && ev.meta ? ev.meta.heimat : undefined;
+    if (m === undefined || m === true) return null;
+    const regionen = String(m).split(",").map(Number).filter(n => n > 0);
+    return regionen.length ? regionen : null;
+  };
+
+  // Liegt das Feld in der Heimatzone? Ohne Heimatzone: überall.
+  Game_Event.prototype.inHeimat = function(x, y) {
+    const zone = this.heimat();
+    return !zone || zone.includes($gameMap.regionId(x, y));
+  };
+
+  // Aus der Zone hinaus führt kein Schritt (auch nicht beim Umherlaufen), hinein immer.
+  Game_Event.prototype.canPass = function(x, y, d) {
+    if (this.heimat() && this.inHeimat(x, y) &&
+        !this.inHeimat($gameMap.roundXWithDirection(x, d), $gameMap.roundYWithDirection(y, d))) {
+      return false;
+    }
+    return Game_Character.prototype.canPass.call(this, x, y, d);
   };
 
   const niemandBeschaeftigt = () =>
@@ -131,8 +170,10 @@
   Game_Event.prototype.sichtEnde = function(ruhe, blase) {
     const s = this._sicht;
     if (s.phase === JAGD && s.tempo) this.setMoveSpeed(s.tempo);
-    s.phase = RUHE;
-    s.zeit = 0;
+    // Nach einer Verfolgung geht ein Gegner mit Heimatzone zu seinem Platz zurück.
+    const heim = blase && this.heimat();
+    s.phase = heim ? HEIMGANG : RUHE;
+    s.zeit = heim ? HEIMWEG : 0;
     s.ruhe = ruhe;
     if (blase && BLASE) $gameTemp.requestBalloon(this, 2);
   };
@@ -146,14 +187,18 @@
       return;
     }
     if (!niemandBeschaeftigt()) return;
+    if (s.phase === HEIMGANG) {
+      const e = this.event();
+      if (--s.zeit <= 0 || this.pos(e.x, e.y)) s.phase = RUHE;
+    }
     if (s.ruhe > 0) {
       s.ruhe--;
       return;
     }
     const d = entfernung(this);
-    if (s.phase === RUHE) {
+    if (s.phase === RUHE || s.phase === HEIMGANG) {
       // nur jedes sechste Bild prüfen, je Ereignis versetzt
-      if (d <= weite && (Graphics.frameCount + this._eventId) % 6 === 0 &&
+      if (d <= weite && this.inHeimat($gamePlayer.x, $gamePlayer.y) && (Graphics.frameCount + this._eventId) % 6 === 0 &&
           sichtFrei(this.x, this.y, $gamePlayer.x, $gamePlayer.y)) {
         s.phase = SCHRECKEN;
         s.zeit = SCHRECK;
@@ -169,7 +214,9 @@
       }
     } else {
       s.zeit--;
-      if (d > weite + MEHR || s.zeit <= 0) this.sichtEnde(PAUSE, true);
+      if (d > weite + MEHR || s.zeit <= 0 || !this.inHeimat($gamePlayer.x, $gamePlayer.y)) {
+        this.sichtEnde(PAUSE, true);
+      }
     }
   };
 
@@ -191,9 +238,17 @@
       }
       return;
     }
+    if (s && s.phase === HEIMGANG) {
+      if (!this._locked && niemandBeschaeftigt() && s.ruhe < PAUSE - 40) {       // erst kurz verdutzt stehen
+        const e = this.event();
+        const d = this.findDirectionTo(e.x, e.y);
+        if (d > 0) this.moveStraight(d);
+      }
+      return;
+    }
     _updateSelfMovement.call(this);
   };
 
   // für Tests
-  window.GegnerSicht = { sichtFrei, WEITE, TEMPO, SCHRECK, MEHR, DAUER, PAUSE, RUHE_NACH_SEITE };
+  window.GegnerSicht = { sichtFrei, WEITE, TEMPO, SCHRECK, MEHR, DAUER, PAUSE, RUHE_NACH_SEITE, HEIMWEG };
 })();

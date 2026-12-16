@@ -1,7 +1,7 @@
 {
-  "fassung": 11,
-  "version": "3.6",
-  "datum": "15.12.2026",
+  "fassung": 13,
+  "version": "4.0",
+  "datum": "16.12.2026",
   "neu": [
     {
       "fassung": 1,
@@ -30,6 +30,26 @@
     {
       "fassung": 4,
       "text": "Schmiede, Rechenstube und dein Zuhause sind neu eingerichtet."
+    },
+    {
+      "fassung": 13,
+      "text": "Die Mine ist neu: Stollen, Grube und Kammer, dazu ein Aufzug zurück zum Eingang."
+    },
+    {
+      "fassung": 13,
+      "text": "Der Wolkenturm hat jetzt drei Etagen, und Malus wartet in einem Thronsaal."
+    },
+    {
+      "fassung": 13,
+      "text": "Jeder Auftrag bei Libra bringt jetzt auch Erfahrung. Wer viel rechnet, braucht weniger Nebenkämpfe."
+    },
+    {
+      "fassung": 13,
+      "text": "Kleine Gegner bleiben in ihrem Gebiet und laufen dir nicht mehr überallhin nach."
+    },
+    {
+      "fassung": 13,
+      "text": "Die Geschichte endet jetzt auf dem Dorfplatz."
     }
   ]
 }
