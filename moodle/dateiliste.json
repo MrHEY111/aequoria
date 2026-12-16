@@ -1,0 +1,1770 @@
+{
+ "version": "4.2",
+ "fassung": 15,
+ "ordner": "moodle/4.2",
+ "hauptdatei": "index.html",
+ "anzahl": 440,
+ "bytes": 24101109,
+ "dateien": [
+  {
+   "pfad": "LICENSE.md",
+   "bytes": 7116
+  },
+  {
+   "pfad": "audio/bgm/Battle1.ogg",
+   "bytes": 562661
+  },
+  {
+   "pfad": "audio/bgm/Castle2.ogg",
+   "bytes": 605224
+  },
+  {
+   "pfad": "audio/bgm/Dungeon2.ogg",
+   "bytes": 763399
+  },
+  {
+   "pfad": "audio/bgm/Field2.ogg",
+   "bytes": 504718
+  },
+  {
+   "pfad": "audio/bgm/Scene6.ogg",
+   "bytes": 516579
+  },
+  {
+   "pfad": "audio/bgm/Ship1.ogg",
+   "bytes": 473199
+  },
+  {
+   "pfad": "audio/bgm/Ship2.ogg",
+   "bytes": 526784
+  },
+  {
+   "pfad": "audio/bgm/Ship3.ogg",
+   "bytes": 637455
+  },
+  {
+   "pfad": "audio/bgm/Theme3.ogg",
+   "bytes": 573516
+  },
+  {
+   "pfad": "audio/bgm/Theme4.ogg",
+   "bytes": 656528
+  },
+  {
+   "pfad": "audio/bgm/Town1.ogg",
+   "bytes": 681197
+  },
+  {
+   "pfad": "audio/bgs/Fire1.ogg",
+   "bytes": 159612
+  },
+  {
+   "pfad": "audio/bgs/People1.ogg",
+   "bytes": 180345
+  },
+  {
+   "pfad": "audio/bgs/River.ogg",
+   "bytes": 61110
+  },
+  {
+   "pfad": "audio/bgs/Waterfall1.ogg",
+   "bytes": 77882
+  },
+  {
+   "pfad": "audio/me/Defeat1.ogg",
+   "bytes": 50343
+  },
+  {
+   "pfad": "audio/me/Gameover1.ogg",
+   "bytes": 138500
+  },
+  {
+   "pfad": "audio/me/Victory1.ogg",
+   "bytes": 62323
+  },
+  {
+   "pfad": "audio/se/Attack2.ogg",
+   "bytes": 7906
+  },
+  {
+   "pfad": "audio/se/Attack3.ogg",
+   "bytes": 6889
+  },
+  {
+   "pfad": "audio/se/Battle1.ogg",
+   "bytes": 14059
+  },
+  {
+   "pfad": "audio/se/Blind.ogg",
+   "bytes": 9823
+  },
+  {
+   "pfad": "audio/se/Blow1.ogg",
+   "bytes": 5353
+  },
+  {
+   "pfad": "audio/se/Blow2.ogg",
+   "bytes": 5368
+  },
+  {
+   "pfad": "audio/se/Blow3.ogg",
+   "bytes": 5369
+  },
+  {
+   "pfad": "audio/se/Break.ogg",
+   "bytes": 12111
+  },
+  {
+   "pfad": "audio/se/Buzzer1.ogg",
+   "bytes": 5541
+  },
+  {
+   "pfad": "audio/se/Cancel2.ogg",
+   "bytes": 8784
+  },
+  {
+   "pfad": "audio/se/Chest1.ogg",
+   "bytes": 21459
+  },
+  {
+   "pfad": "audio/se/Collapse1.ogg",
+   "bytes": 21755
+  },
+  {
+   "pfad": "audio/se/Collapse2.ogg",
+   "bytes": 21091
+  },
+  {
+   "pfad": "audio/se/Collapse3.ogg",
+   "bytes": 17423
+  },
+  {
+   "pfad": "audio/se/Collapse4.ogg",
+   "bytes": 33952
+  },
+  {
+   "pfad": "audio/se/Crash.ogg",
+   "bytes": 15571
+  },
+  {
+   "pfad": "audio/se/Cursor3.ogg",
+   "bytes": 4313
+  },
+  {
+   "pfad": "audio/se/Damage2.ogg",
+   "bytes": 6721
+  },
+  {
+   "pfad": "audio/se/Damage4.ogg",
+   "bytes": 7389
+  },
+  {
+   "pfad": "audio/se/Damage5.ogg",
+   "bytes": 6482
+  },
+  {
+   "pfad": "audio/se/Darkness1.ogg",
+   "bytes": 13167
+  },
+  {
+   "pfad": "audio/se/Darkness2.ogg",
+   "bytes": 11721
+  },
+  {
+   "pfad": "audio/se/Darkness3.ogg",
+   "bytes": 12051
+  },
+  {
+   "pfad": "audio/se/Darkness4.ogg",
+   "bytes": 9548
+  },
+  {
+   "pfad": "audio/se/Darkness5.ogg",
+   "bytes": 14409
+  },
+  {
+   "pfad": "audio/se/Decision2.ogg",
+   "bytes": 4256
+  },
+  {
+   "pfad": "audio/se/Dive.ogg",
+   "bytes": 17925
+  },
+  {
+   "pfad": "audio/se/Down2.ogg",
+   "bytes": 8616
+  },
+  {
+   "pfad": "audio/se/Earth1.ogg",
+   "bytes": 8454
+  },
+  {
+   "pfad": "audio/se/Earth2.ogg",
+   "bytes": 8401
+  },
+  {
+   "pfad": "audio/se/Earth3.ogg",
+   "bytes": 10235
+  },
+  {
+   "pfad": "audio/se/Earth4.ogg",
+   "bytes": 7761
+  },
+  {
+   "pfad": "audio/se/Earth5.ogg",
+   "bytes": 9733
+  },
+  {
+   "pfad": "audio/se/Equip1.ogg",
+   "bytes": 6205
+  },
+  {
+   "pfad": "audio/se/Equip2.ogg",
+   "bytes": 7799
+  },
+  {
+   "pfad": "audio/se/Evasion1.ogg",
+   "bytes": 5758
+  },
+  {
+   "pfad": "audio/se/Evasion2.ogg",
+   "bytes": 6643
+  },
+  {
+   "pfad": "audio/se/Explosion1.ogg",
+   "bytes": 11292
+  },
+  {
+   "pfad": "audio/se/Explosion2.ogg",
+   "bytes": 12838
+  },
+  {
+   "pfad": "audio/se/Explosion4.ogg",
+   "bytes": 21703
+  },
+  {
+   "pfad": "audio/se/Fire1.ogg",
+   "bytes": 8596
+  },
+  {
+   "pfad": "audio/se/Fire3.ogg",
+   "bytes": 9442
+  },
+  {
+   "pfad": "audio/se/Fire7.ogg",
+   "bytes": 11683
+  },
+  {
+   "pfad": "audio/se/Fire8.ogg",
+   "bytes": 18851
+  },
+  {
+   "pfad": "audio/se/Fire9.ogg",
+   "bytes": 19026
+  },
+  {
+   "pfad": "audio/se/Flash1.ogg",
+   "bytes": 7409
+  },
+  {
+   "pfad": "audio/se/Flash2.ogg",
+   "bytes": 10067
+  },
+  {
+   "pfad": "audio/se/Heal1.ogg",
+   "bytes": 6347
+  },
+  {
+   "pfad": "audio/se/Heal3.ogg",
+   "bytes": 8491
+  },
+  {
+   "pfad": "audio/se/Ice1.ogg",
+   "bytes": 6389
+  },
+  {
+   "pfad": "audio/se/Ice10.ogg",
+   "bytes": 14705
+  },
+  {
+   "pfad": "audio/se/Ice11.ogg",
+   "bytes": 15359
+  },
+  {
+   "pfad": "audio/se/Ice3.ogg",
+   "bytes": 7723
+  },
+  {
+   "pfad": "audio/se/Ice4.ogg",
+   "bytes": 7444
+  },
+  {
+   "pfad": "audio/se/Ice5.ogg",
+   "bytes": 11240
+  },
+  {
+   "pfad": "audio/se/Item3.ogg",
+   "bytes": 9133
+  },
+  {
+   "pfad": "audio/se/Key.ogg",
+   "bytes": 5054
+  },
+  {
+   "pfad": "audio/se/Load2.ogg",
+   "bytes": 4838
+  },
+  {
+   "pfad": "audio/se/Magic1.ogg",
+   "bytes": 7267
+  },
+  {
+   "pfad": "audio/se/Magic10.ogg",
+   "bytes": 28536
+  },
+  {
+   "pfad": "audio/se/Magic2.ogg",
+   "bytes": 10000
+  },
+  {
+   "pfad": "audio/se/Magic4.ogg",
+   "bytes": 10690
+  },
+  {
+   "pfad": "audio/se/Magic5.ogg",
+   "bytes": 10427
+  },
+  {
+   "pfad": "audio/se/Miss.ogg",
+   "bytes": 5324
+  },
+  {
+   "pfad": "audio/se/Monster1.ogg",
+   "bytes": 9957
+  },
+  {
+   "pfad": "audio/se/Move1.ogg",
+   "bytes": 10044
+  },
+  {
+   "pfad": "audio/se/Open1.ogg",
+   "bytes": 5833
+  },
+  {
+   "pfad": "audio/se/Paralyze1.ogg",
+   "bytes": 7513
+  },
+  {
+   "pfad": "audio/se/Paralyze3.ogg",
+   "bytes": 9804
+  },
+  {
+   "pfad": "audio/se/Particles1.ogg",
+   "bytes": 19391
+  },
+  {
+   "pfad": "audio/se/Particles4.ogg",
+   "bytes": 30742
+  },
+  {
+   "pfad": "audio/se/Poison.ogg",
+   "bytes": 9108
+  },
+  {
+   "pfad": "audio/se/Powerup.ogg",
+   "bytes": 13301
+  },
+  {
+   "pfad": "audio/se/Push.ogg",
+   "bytes": 7668
+  },
+  {
+   "pfad": "audio/se/Recovery.ogg",
+   "bytes": 7439
+  },
+  {
+   "pfad": "audio/se/Reflection.ogg",
+   "bytes": 7386
+  },
+  {
+   "pfad": "audio/se/Run.ogg",
+   "bytes": 6675
+  },
+  {
+   "pfad": "audio/se/Saint2.ogg",
+   "bytes": 12393
+  },
+  {
+   "pfad": "audio/se/Saint4.ogg",
+   "bytes": 13896
+  },
+  {
+   "pfad": "audio/se/Sand.ogg",
+   "bytes": 11337
+  },
+  {
+   "pfad": "audio/se/Save2.ogg",
+   "bytes": 5786
+  },
+  {
+   "pfad": "audio/se/Shop1.ogg",
+   "bytes": 16165
+  },
+  {
+   "pfad": "audio/se/Silence.ogg",
+   "bytes": 6919
+  },
+  {
+   "pfad": "audio/se/Skill1.ogg",
+   "bytes": 8093
+  },
+  {
+   "pfad": "audio/se/Skill2.ogg",
+   "bytes": 9622
+  },
+  {
+   "pfad": "audio/se/Slash1.ogg",
+   "bytes": 5862
+  },
+  {
+   "pfad": "audio/se/Slash2.ogg",
+   "bytes": 6313
+  },
+  {
+   "pfad": "audio/se/Slash3.ogg",
+   "bytes": 6284
+  },
+  {
+   "pfad": "audio/se/Slash4.ogg",
+   "bytes": 5818
+  },
+  {
+   "pfad": "audio/se/Sleep.ogg",
+   "bytes": 6386
+  },
+  {
+   "pfad": "audio/se/Sound2.ogg",
+   "bytes": 8248
+  },
+  {
+   "pfad": "audio/se/Sound3.ogg",
+   "bytes": 11462
+  },
+  {
+   "pfad": "audio/se/Stare.ogg",
+   "bytes": 9518
+  },
+  {
+   "pfad": "audio/se/Starlight.ogg",
+   "bytes": 16981
+  },
+  {
+   "pfad": "audio/se/Switch2.ogg",
+   "bytes": 5554
+  },
+  {
+   "pfad": "audio/se/Sword1.ogg",
+   "bytes": 6243
+  },
+  {
+   "pfad": "audio/se/Sword2.ogg",
+   "bytes": 8720
+  },
+  {
+   "pfad": "audio/se/Sword4.ogg",
+   "bytes": 7235
+  },
+  {
+   "pfad": "audio/se/Sword5.ogg",
+   "bytes": 6468
+  },
+  {
+   "pfad": "audio/se/Thunder1.ogg",
+   "bytes": 9789
+  },
+  {
+   "pfad": "audio/se/Thunder10.ogg",
+   "bytes": 8893
+  },
+  {
+   "pfad": "audio/se/Thunder2.ogg",
+   "bytes": 5885
+  },
+  {
+   "pfad": "audio/se/Thunder3.ogg",
+   "bytes": 7514
+  },
+  {
+   "pfad": "audio/se/Thunder4.ogg",
+   "bytes": 11068
+  },
+  {
+   "pfad": "audio/se/Thunder5.ogg",
+   "bytes": 7888
+  },
+  {
+   "pfad": "audio/se/Thunder6.ogg",
+   "bytes": 10105
+  },
+  {
+   "pfad": "audio/se/Thunder8.ogg",
+   "bytes": 8225
+  },
+  {
+   "pfad": "audio/se/Thunder9.ogg",
+   "bytes": 13487
+  },
+  {
+   "pfad": "audio/se/Twine.ogg",
+   "bytes": 8540
+  },
+  {
+   "pfad": "audio/se/Up1.ogg",
+   "bytes": 9319
+  },
+  {
+   "pfad": "audio/se/Up3.ogg",
+   "bytes": 14602
+  },
+  {
+   "pfad": "audio/se/Up4.ogg",
+   "bytes": 10721
+  },
+  {
+   "pfad": "audio/se/Water1.ogg",
+   "bytes": 8901
+  },
+  {
+   "pfad": "audio/se/Water2.ogg",
+   "bytes": 8797
+  },
+  {
+   "pfad": "audio/se/Water4.ogg",
+   "bytes": 11756
+  },
+  {
+   "pfad": "audio/se/Water5.ogg",
+   "bytes": 12404
+  },
+  {
+   "pfad": "audio/se/Wind1.ogg",
+   "bytes": 8549
+  },
+  {
+   "pfad": "audio/se/Wind2.ogg",
+   "bytes": 12227
+  },
+  {
+   "pfad": "audio/se/Wind3.ogg",
+   "bytes": 8979
+  },
+  {
+   "pfad": "audio/se/Wind5.ogg",
+   "bytes": 11164
+  },
+  {
+   "pfad": "audio/se/Wind6.ogg",
+   "bytes": 11137
+  },
+  {
+   "pfad": "audio/se/Wind7.ogg",
+   "bytes": 4692
+  },
+  {
+   "pfad": "css/game.css",
+   "bytes": 2188
+  },
+  {
+   "pfad": "data/Actors.json",
+   "bytes": 291
+  },
+  {
+   "pfad": "data/Animations.json",
+   "bytes": 70327
+  },
+  {
+   "pfad": "data/Armors.json",
+   "bytes": 2201
+  },
+  {
+   "pfad": "data/Classes.json",
+   "bytes": 3330
+  },
+  {
+   "pfad": "data/CommonEvents.json",
+   "bytes": 5461
+  },
+  {
+   "pfad": "data/Enemies.json",
+   "bytes": 3665
+  },
+  {
+   "pfad": "data/Items.json",
+   "bytes": 3584
+  },
+  {
+   "pfad": "data/Map001.json",
+   "bytes": 62137
+  },
+  {
+   "pfad": "data/Map002.json",
+   "bytes": 8532
+  },
+  {
+   "pfad": "data/Map003.json",
+   "bytes": 18324
+  },
+  {
+   "pfad": "data/Map004.json",
+   "bytes": 6955
+  },
+  {
+   "pfad": "data/Map005.json",
+   "bytes": 55312
+  },
+  {
+   "pfad": "data/Map006.json",
+   "bytes": 66847
+  },
+  {
+   "pfad": "data/Map007.json",
+   "bytes": 44564
+  },
+  {
+   "pfad": "data/Map008.json",
+   "bytes": 23369
+  },
+  {
+   "pfad": "data/Map009.json",
+   "bytes": 23800
+  },
+  {
+   "pfad": "data/Map010.json",
+   "bytes": 19230
+  },
+  {
+   "pfad": "data/MapInfos.json",
+   "bytes": 976
+  },
+  {
+   "pfad": "data/Skills.json",
+   "bytes": 117341
+  },
+  {
+   "pfad": "data/States.json",
+   "bytes": 16536
+  },
+  {
+   "pfad": "data/System.json",
+   "bytes": 7367
+  },
+  {
+   "pfad": "data/Tilesets.json",
+   "bytes": 246754
+  },
+  {
+   "pfad": "data/Troops.json",
+   "bytes": 4684
+  },
+  {
+   "pfad": "data/Weapons.json",
+   "bytes": 1868
+  },
+  {
+   "pfad": "effects/Absorb.efkefc",
+   "bytes": 9523
+  },
+  {
+   "pfad": "effects/Blind.efkefc",
+   "bytes": 4746
+  },
+  {
+   "pfad": "effects/Bodyslam.efkefc",
+   "bytes": 6911
+  },
+  {
+   "pfad": "effects/ClawPhysical.efkefc",
+   "bytes": 6922
+  },
+  {
+   "pfad": "effects/ClawSpecial.efkefc",
+   "bytes": 15341
+  },
+  {
+   "pfad": "effects/CureAll1.efkefc",
+   "bytes": 16613
+  },
+  {
+   "pfad": "effects/CureOne1.efkefc",
+   "bytes": 6425
+  },
+  {
+   "pfad": "effects/CureOne2.efkefc",
+   "bytes": 7398
+  },
+  {
+   "pfad": "effects/DarknessAll1.efkefc",
+   "bytes": 24421
+  },
+  {
+   "pfad": "effects/DarknessAll3.efkefc",
+   "bytes": 22121
+  },
+  {
+   "pfad": "effects/DarknessOne1.efkefc",
+   "bytes": 10744
+  },
+  {
+   "pfad": "effects/DarknessOne2.efkefc",
+   "bytes": 5432
+  },
+  {
+   "pfad": "effects/Death.efkefc",
+   "bytes": 16437
+  },
+  {
+   "pfad": "effects/EarthAll1.efkefc",
+   "bytes": 55235
+  },
+  {
+   "pfad": "effects/EarthAll2.efkefc",
+   "bytes": 42800
+  },
+  {
+   "pfad": "effects/EarthAll3.efkefc",
+   "bytes": 29312
+  },
+  {
+   "pfad": "effects/EarthOne1.efkefc",
+   "bytes": 9394
+  },
+  {
+   "pfad": "effects/EarthOne2.efkefc",
+   "bytes": 15175
+  },
+  {
+   "pfad": "effects/FireAll1.efkefc",
+   "bytes": 35423
+  },
+  {
+   "pfad": "effects/FireAll2.efkefc",
+   "bytes": 35677
+  },
+  {
+   "pfad": "effects/FireAll3.efkefc",
+   "bytes": 32498
+  },
+  {
+   "pfad": "effects/FireOne1.efkefc",
+   "bytes": 8447
+  },
+  {
+   "pfad": "effects/FireOne2.efkefc",
+   "bytes": 8549
+  },
+  {
+   "pfad": "effects/Flash.efkefc",
+   "bytes": 5003
+  },
+  {
+   "pfad": "effects/Fog.efkefc",
+   "bytes": 10729
+  },
+  {
+   "pfad": "effects/HealAll1.efkefc",
+   "bytes": 9228
+  },
+  {
+   "pfad": "effects/HealAll2.efkefc",
+   "bytes": 10707
+  },
+  {
+   "pfad": "effects/HealOne1.efkefc",
+   "bytes": 11041
+  },
+  {
+   "pfad": "effects/HealOne2.efkefc",
+   "bytes": 9613
+  },
+  {
+   "pfad": "effects/HitEffect.efkefc",
+   "bytes": 4094
+  },
+  {
+   "pfad": "effects/HitIce.efkefc",
+   "bytes": 20685
+  },
+  {
+   "pfad": "effects/HitPhysical.efkefc",
+   "bytes": 2945
+  },
+  {
+   "pfad": "effects/HitSpecial1.efkefc",
+   "bytes": 14142
+  },
+  {
+   "pfad": "effects/HitSpecial2.efkefc",
+   "bytes": 13438
+  },
+  {
+   "pfad": "effects/IceAll1.efkefc",
+   "bytes": 54643
+  },
+  {
+   "pfad": "effects/IceAll2.efkefc",
+   "bytes": 4198
+  },
+  {
+   "pfad": "effects/IceAll3.efkefc",
+   "bytes": 28070
+  },
+  {
+   "pfad": "effects/IceOne1.efkefc",
+   "bytes": 13256
+  },
+  {
+   "pfad": "effects/IceOne2.efkefc",
+   "bytes": 17287
+  },
+  {
+   "pfad": "effects/LightAll1.efkefc",
+   "bytes": 36160
+  },
+  {
+   "pfad": "effects/LightAll2.efkefc",
+   "bytes": 37125
+  },
+  {
+   "pfad": "effects/LightOne1.efkefc",
+   "bytes": 6977
+  },
+  {
+   "pfad": "effects/LightOne2.efkefc",
+   "bytes": 10953
+  },
+  {
+   "pfad": "effects/Model/Ball.efkmodel",
+   "bytes": 13208
+  },
+  {
+   "pfad": "effects/Model/Shield.efkmodel",
+   "bytes": 13016
+  },
+  {
+   "pfad": "effects/Model/Skull.efkmodel",
+   "bytes": 181124
+  },
+  {
+   "pfad": "effects/NeutralAll1.efkefc",
+   "bytes": 61823
+  },
+  {
+   "pfad": "effects/NeutralAll3.efkefc",
+   "bytes": 56466
+  },
+  {
+   "pfad": "effects/NeutralOne1.efkefc",
+   "bytes": 9053
+  },
+  {
+   "pfad": "effects/NeutralOne2.efkefc",
+   "bytes": 14752
+  },
+  {
+   "pfad": "effects/Paralyze.efkefc",
+   "bytes": 12304
+  },
+  {
+   "pfad": "effects/PierceEffect.efkefc",
+   "bytes": 5190
+  },
+  {
+   "pfad": "effects/PiercePhysical.efkefc",
+   "bytes": 3983
+  },
+  {
+   "pfad": "effects/PierceSpecial1.efkefc",
+   "bytes": 8925
+  },
+  {
+   "pfad": "effects/PierceThunder.efkefc",
+   "bytes": 18106
+  },
+  {
+   "pfad": "effects/Poison.efkefc",
+   "bytes": 6848
+  },
+  {
+   "pfad": "effects/Powerdown1.efkefc",
+   "bytes": 10403
+  },
+  {
+   "pfad": "effects/Powerup1.efkefc",
+   "bytes": 10042
+  },
+  {
+   "pfad": "effects/Powerup2.efkefc",
+   "bytes": 11261
+  },
+  {
+   "pfad": "effects/Powerup3.efkefc",
+   "bytes": 9646
+  },
+  {
+   "pfad": "effects/Revive1.efkefc",
+   "bytes": 10758
+  },
+  {
+   "pfad": "effects/Revive2.efkefc",
+   "bytes": 9208
+  },
+  {
+   "pfad": "effects/Silence.efkefc",
+   "bytes": 5228
+  },
+  {
+   "pfad": "effects/SlashPhysical.efkefc",
+   "bytes": 5607
+  },
+  {
+   "pfad": "effects/SlashSpecial1.efkefc",
+   "bytes": 10994
+  },
+  {
+   "pfad": "effects/SlashSpecial3.efkefc",
+   "bytes": 12495
+  },
+  {
+   "pfad": "effects/Sleep.efkefc",
+   "bytes": 22022
+  },
+  {
+   "pfad": "effects/Song.efkefc",
+   "bytes": 27348
+  },
+  {
+   "pfad": "effects/SonicWave.efkefc",
+   "bytes": 6011
+  },
+  {
+   "pfad": "effects/Sweep.efkefc",
+   "bytes": 12268
+  },
+  {
+   "pfad": "effects/Texture/Arrow.png",
+   "bytes": 2238
+  },
+  {
+   "pfad": "effects/Texture/Circle.png",
+   "bytes": 5863
+  },
+  {
+   "pfad": "effects/Texture/Feather.png",
+   "bytes": 2083
+  },
+  {
+   "pfad": "effects/Texture/Flower.png",
+   "bytes": 3281
+  },
+  {
+   "pfad": "effects/Texture/Fog.png",
+   "bytes": 11046
+  },
+  {
+   "pfad": "effects/Texture/HexCircle.png",
+   "bytes": 9540
+  },
+  {
+   "pfad": "effects/Texture/IceRock.png",
+   "bytes": 2721
+  },
+  {
+   "pfad": "effects/Texture/LightRing.png",
+   "bytes": 10338
+  },
+  {
+   "pfad": "effects/Texture/Line1.png",
+   "bytes": 3737
+  },
+  {
+   "pfad": "effects/Texture/Line2.png",
+   "bytes": 1714
+  },
+  {
+   "pfad": "effects/Texture/Note1.png",
+   "bytes": 5207
+  },
+  {
+   "pfad": "effects/Texture/Note2.png",
+   "bytes": 3235
+  },
+  {
+   "pfad": "effects/Texture/Note3.png",
+   "bytes": 1684
+  },
+  {
+   "pfad": "effects/Texture/Note4.png",
+   "bytes": 3122
+  },
+  {
+   "pfad": "effects/Texture/Particle100.png",
+   "bytes": 4886
+  },
+  {
+   "pfad": "effects/Texture/ParticleAlpha.png",
+   "bytes": 9032
+  },
+  {
+   "pfad": "effects/Texture/Period.png",
+   "bytes": 3070
+  },
+  {
+   "pfad": "effects/Texture/Rhombus1.png",
+   "bytes": 44298
+  },
+  {
+   "pfad": "effects/Texture/Rhombus2.png",
+   "bytes": 39628
+  },
+  {
+   "pfad": "effects/Texture/Ring.png",
+   "bytes": 6023
+  },
+  {
+   "pfad": "effects/Texture/Rock.png",
+   "bytes": 3606
+  },
+  {
+   "pfad": "effects/Texture/Shield.png",
+   "bytes": 175719
+  },
+  {
+   "pfad": "effects/Texture/ShockWave1.png",
+   "bytes": 10419
+  },
+  {
+   "pfad": "effects/Texture/ShockWave2.png",
+   "bytes": 6714
+  },
+  {
+   "pfad": "effects/Texture/ShockWaveRing1.png",
+   "bytes": 11636
+  },
+  {
+   "pfad": "effects/Texture/ShockWaveRing2.png",
+   "bytes": 12115
+  },
+  {
+   "pfad": "effects/Texture/Slash1.png",
+   "bytes": 3329
+  },
+  {
+   "pfad": "effects/Texture/Slash2.png",
+   "bytes": 6577
+  },
+  {
+   "pfad": "effects/Texture/Snow.png",
+   "bytes": 20078
+  },
+  {
+   "pfad": "effects/Texture/Special3_1.png",
+   "bytes": 3433
+  },
+  {
+   "pfad": "effects/Texture/Special3_2.png",
+   "bytes": 3233
+  },
+  {
+   "pfad": "effects/Texture/Special3_3.png",
+   "bytes": 2952
+  },
+  {
+   "pfad": "effects/Texture/Special3_4.png",
+   "bytes": 3055
+  },
+  {
+   "pfad": "effects/Texture/Sphere.png",
+   "bytes": 7501
+  },
+  {
+   "pfad": "effects/Texture/Spin.png",
+   "bytes": 12814
+  },
+  {
+   "pfad": "effects/Texture/Star.png",
+   "bytes": 13755
+  },
+  {
+   "pfad": "effects/Texture/ThunderC.png",
+   "bytes": 2535
+  },
+  {
+   "pfad": "effects/Texture/ThunderH.png",
+   "bytes": 5398
+  },
+  {
+   "pfad": "effects/Texture/ThunderV.png",
+   "bytes": 4868
+  },
+  {
+   "pfad": "effects/Texture/Wind.png",
+   "bytes": 8524
+  },
+  {
+   "pfad": "effects/Texture/WindMark.png",
+   "bytes": 25521
+  },
+  {
+   "pfad": "effects/Texture/WingL.png",
+   "bytes": 12313
+  },
+  {
+   "pfad": "effects/Texture/WingR.png",
+   "bytes": 12201
+  },
+  {
+   "pfad": "effects/ThunderAll1.efkefc",
+   "bytes": 30867
+  },
+  {
+   "pfad": "effects/ThunderAll2.efkefc",
+   "bytes": 28789
+  },
+  {
+   "pfad": "effects/ThunderAll3.efkefc",
+   "bytes": 17045
+  },
+  {
+   "pfad": "effects/ThunderOne1.efkefc",
+   "bytes": 10608
+  },
+  {
+   "pfad": "effects/ThunderOne2.efkefc",
+   "bytes": 12175
+  },
+  {
+   "pfad": "effects/WaterAll1.efkefc",
+   "bytes": 12441
+  },
+  {
+   "pfad": "effects/WaterAll3.efkefc",
+   "bytes": 19528
+  },
+  {
+   "pfad": "effects/WaterOne1.efkefc",
+   "bytes": 8387
+  },
+  {
+   "pfad": "effects/WaterOne2.efkefc",
+   "bytes": 6063
+  },
+  {
+   "pfad": "effects/WindAll1.efkefc",
+   "bytes": 5706
+  },
+  {
+   "pfad": "effects/WindAll2.efkefc",
+   "bytes": 15405
+  },
+  {
+   "pfad": "effects/WindAll3.efkefc",
+   "bytes": 20635
+  },
+  {
+   "pfad": "effects/WindOne1.efkefc",
+   "bytes": 6427
+  },
+  {
+   "pfad": "effects/WindOne2.efkefc",
+   "bytes": 18214
+  },
+  {
+   "pfad": "fassung.json",
+   "bytes": 1655
+  },
+  {
+   "pfad": "fonts/mplus-1m-regular.woff",
+   "bytes": 95980
+  },
+  {
+   "pfad": "fonts/mplus-2p-bold-sub.woff",
+   "bytes": 7020
+  },
+  {
+   "pfad": "icon/icon.png",
+   "bytes": 4931
+  },
+  {
+   "pfad": "img/characters/!$GrosseWaage.png",
+   "bytes": 71504
+  },
+  {
+   "pfad": "img/characters/!$Tafel.png",
+   "bytes": 22770
+  },
+  {
+   "pfad": "img/characters/!Chest.png",
+   "bytes": 12399
+  },
+  {
+   "pfad": "img/characters/!Crystal.png",
+   "bytes": 43014
+  },
+  {
+   "pfad": "img/characters/!Door1.png",
+   "bytes": 59549
+  },
+  {
+   "pfad": "img/characters/!Flame.png",
+   "bytes": 49046
+  },
+  {
+   "pfad": "img/characters/!Switch1.png",
+   "bytes": 14625
+  },
+  {
+   "pfad": "img/characters/$BigMonster1.png",
+   "bytes": 25283
+  },
+  {
+   "pfad": "img/characters/$GrosserSchemen.png",
+   "bytes": 7935
+  },
+  {
+   "pfad": "img/characters/$Minenkriecher.png",
+   "bytes": 46765
+  },
+  {
+   "pfad": "img/characters/$Steinwaechter.png",
+   "bytes": 47368
+  },
+  {
+   "pfad": "img/characters/Actor1.png",
+   "bytes": 44291
+  },
+  {
+   "pfad": "img/characters/Evil.png",
+   "bytes": 40422
+  },
+  {
+   "pfad": "img/characters/Monster.png",
+   "bytes": 50137
+  },
+  {
+   "pfad": "img/characters/People1.png",
+   "bytes": 33335
+  },
+  {
+   "pfad": "img/characters/People2.png",
+   "bytes": 36102
+  },
+  {
+   "pfad": "img/characters/People4.png",
+   "bytes": 38183
+  },
+  {
+   "pfad": "img/characters/SF_Monster.png",
+   "bytes": 35243
+  },
+  {
+   "pfad": "img/characters/Vehicle.png",
+   "bytes": 31122
+  },
+  {
+   "pfad": "img/enemies/SF_Shadow.png",
+   "bytes": 8362
+  },
+  {
+   "pfad": "img/enemies/Sandworm.png",
+   "bytes": 28017
+  },
+  {
+   "pfad": "img/enemies/Sorcerer.png",
+   "bytes": 16301
+  },
+  {
+   "pfad": "img/enemies/Stoneknight.png",
+   "bytes": 25567
+  },
+  {
+   "pfad": "img/enemies/Treant.png",
+   "bytes": 72152
+  },
+  {
+   "pfad": "img/enemies/Wolfman.png",
+   "bytes": 18770
+  },
+  {
+   "pfad": "img/faces/Actor1.png",
+   "bytes": 85223
+  },
+  {
+   "pfad": "img/faces/Evil.png",
+   "bytes": 88851
+  },
+  {
+   "pfad": "img/faces/People1.png",
+   "bytes": 78955
+  },
+  {
+   "pfad": "img/faces/People2.png",
+   "bytes": 90407
+  },
+  {
+   "pfad": "img/faces/People4.png",
+   "bytes": 84514
+  },
+  {
+   "pfad": "img/parallaxes/Clouds.png",
+   "bytes": 304559
+  },
+  {
+   "pfad": "img/parallaxes/RedSky.png",
+   "bytes": 298336
+  },
+  {
+   "pfad": "img/pictures/Nebel.png",
+   "bytes": 58579
+  },
+  {
+   "pfad": "img/sv_actors/Actor1_1.png",
+   "bytes": 19601
+  },
+  {
+   "pfad": "img/sv_actors/Actor1_2.png",
+   "bytes": 19533
+  },
+  {
+   "pfad": "img/system/Balloon.png",
+   "bytes": 17531
+  },
+  {
+   "pfad": "img/system/ButtonSet.png",
+   "bytes": 7570
+  },
+  {
+   "pfad": "img/system/GameOver.png",
+   "bytes": 56488
+  },
+  {
+   "pfad": "img/system/IconSet.png",
+   "bytes": 85541
+  },
+  {
+   "pfad": "img/system/Shadow1.png",
+   "bytes": 817
+  },
+  {
+   "pfad": "img/system/Shadow2.png",
+   "bytes": 447
+  },
+  {
+   "pfad": "img/system/Splash.png",
+   "bytes": 15542
+  },
+  {
+   "pfad": "img/system/States.png",
+   "bytes": 48504
+  },
+  {
+   "pfad": "img/system/Weapons1.png",
+   "bytes": 6000
+  },
+  {
+   "pfad": "img/system/Weapons2.png",
+   "bytes": 5867
+  },
+  {
+   "pfad": "img/system/Weapons3.png",
+   "bytes": 1907
+  },
+  {
+   "pfad": "img/system/Window.png",
+   "bytes": 2642
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A1.png",
+   "bytes": 130773
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A1.txt",
+   "bytes": 570
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A2.png",
+   "bytes": 141943
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A2.txt",
+   "bytes": 1215
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A4.png",
+   "bytes": 186140
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A4.txt",
+   "bytes": 1821
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A5.png",
+   "bytes": 108735
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_A5.txt",
+   "bytes": 6116
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_B.png",
+   "bytes": 189516
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_B.txt",
+   "bytes": 8601
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_C.png",
+   "bytes": 165403
+  },
+  {
+   "pfad": "img/tilesets/Dungeon_C.txt",
+   "bytes": 8845
+  },
+  {
+   "pfad": "img/tilesets/Inside_A1.png",
+   "bytes": 144734
+  },
+  {
+   "pfad": "img/tilesets/Inside_A1.txt",
+   "bytes": 650
+  },
+  {
+   "pfad": "img/tilesets/Inside_A2.png",
+   "bytes": 143912
+  },
+  {
+   "pfad": "img/tilesets/Inside_A2.txt",
+   "bytes": 1707
+  },
+  {
+   "pfad": "img/tilesets/Inside_A4.png",
+   "bytes": 171442
+  },
+  {
+   "pfad": "img/tilesets/Inside_A4.txt",
+   "bytes": 1819
+  },
+  {
+   "pfad": "img/tilesets/Inside_A5.png",
+   "bytes": 111846
+  },
+  {
+   "pfad": "img/tilesets/Inside_A5.txt",
+   "bytes": 6069
+  },
+  {
+   "pfad": "img/tilesets/Inside_B.png",
+   "bytes": 151335
+  },
+  {
+   "pfad": "img/tilesets/Inside_B.txt",
+   "bytes": 7173
+  },
+  {
+   "pfad": "img/tilesets/Inside_C.png",
+   "bytes": 146579
+  },
+  {
+   "pfad": "img/tilesets/Inside_C.txt",
+   "bytes": 8384
+  },
+  {
+   "pfad": "img/tilesets/Outside_A1.png",
+   "bytes": 155379
+  },
+  {
+   "pfad": "img/tilesets/Outside_A1.txt",
+   "bytes": 444
+  },
+  {
+   "pfad": "img/tilesets/Outside_A2.png",
+   "bytes": 168515
+  },
+  {
+   "pfad": "img/tilesets/Outside_A2.txt",
+   "bytes": 799
+  },
+  {
+   "pfad": "img/tilesets/Outside_A3.png",
+   "bytes": 78324
+  },
+  {
+   "pfad": "img/tilesets/Outside_A3.txt",
+   "bytes": 1315
+  },
+  {
+   "pfad": "img/tilesets/Outside_A4.png",
+   "bytes": 193111
+  },
+  {
+   "pfad": "img/tilesets/Outside_A4.txt",
+   "bytes": 1681
+  },
+  {
+   "pfad": "img/tilesets/Outside_A5.png",
+   "bytes": 107483
+  },
+  {
+   "pfad": "img/tilesets/Outside_A5.txt",
+   "bytes": 4817
+  },
+  {
+   "pfad": "img/tilesets/Outside_B.png",
+   "bytes": 161262
+  },
+  {
+   "pfad": "img/tilesets/Outside_B.txt",
+   "bytes": 7219
+  },
+  {
+   "pfad": "img/tilesets/Outside_C.png",
+   "bytes": 225930
+  },
+  {
+   "pfad": "img/tilesets/Outside_C.txt",
+   "bytes": 10091
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_A4.png",
+   "bytes": 271885
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_A4.txt",
+   "bytes": 2089
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_B.png",
+   "bytes": 151451
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_B.txt",
+   "bytes": 9540
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_C.png",
+   "bytes": 175457
+  },
+  {
+   "pfad": "img/tilesets/SF_Inside_C.txt",
+   "bytes": 6812
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A3.png",
+   "bytes": 137074
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A3.txt",
+   "bytes": 1403
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A4.png",
+   "bytes": 250325
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A4.txt",
+   "bytes": 2060
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A5.png",
+   "bytes": 119685
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_A5.txt",
+   "bytes": 6097
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_B.png",
+   "bytes": 193124
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_B.txt",
+   "bytes": 8202
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_C.png",
+   "bytes": 245252
+  },
+  {
+   "pfad": "img/tilesets/SF_Outside_C.txt",
+   "bytes": 6551
+  },
+  {
+   "pfad": "img/tilesets/World_A1.png",
+   "bytes": 136893
+  },
+  {
+   "pfad": "img/tilesets/World_A1.txt",
+   "bytes": 342
+  },
+  {
+   "pfad": "img/tilesets/World_A2.png",
+   "bytes": 132316
+  },
+  {
+   "pfad": "img/tilesets/World_A2.txt",
+   "bytes": 867
+  },
+  {
+   "pfad": "img/tilesets/World_B.png",
+   "bytes": 324379
+  },
+  {
+   "pfad": "img/tilesets/World_B.txt",
+   "bytes": 7323
+  },
+  {
+   "pfad": "img/tilesets/World_C.png",
+   "bytes": 223945
+  },
+  {
+   "pfad": "img/tilesets/World_C.txt",
+   "bytes": 5643
+  },
+  {
+   "pfad": "img/titles1/Aequoria.jpg",
+   "bytes": 132068
+  },
+  {
+   "pfad": "img/titles1/Aequoria.png",
+   "bytes": 525859
+  },
+  {
+   "pfad": "index.html",
+   "bytes": 661
+  },
+  {
+   "pfad": "js/libs/effekseer.min.js",
+   "bytes": 194297
+  },
+  {
+   "pfad": "js/libs/effekseer.wasm",
+   "bytes": 1202770
+  },
+  {
+   "pfad": "js/libs/localforage.min.js",
+   "bytes": 29512
+  },
+  {
+   "pfad": "js/libs/pako.min.js",
+   "bytes": 45988
+  },
+  {
+   "pfad": "js/libs/pixi.js",
+   "bytes": 1547800
+  },
+  {
+   "pfad": "js/libs/vorbisdecoder.js",
+   "bytes": 81324
+  },
+  {
+   "pfad": "js/main.js",
+   "bytes": 4985
+  },
+  {
+   "pfad": "js/plugins.js",
+   "bytes": 3682
+  },
+  {
+   "pfad": "js/plugins/AequoriaKampf.js",
+   "bytes": 21044
+  },
+  {
+   "pfad": "js/plugins/AequoriaMath.js",
+   "bytes": 76648
+  },
+  {
+   "pfad": "js/plugins/AequoriaUmstellung.js",
+   "bytes": 2717
+  },
+  {
+   "pfad": "js/plugins/AltMenuScreen.js",
+   "bytes": 3458
+  },
+  {
+   "pfad": "js/plugins/AltSaveScreen.js",
+   "bytes": 4315
+  },
+  {
+   "pfad": "js/plugins/BilderAlsJpg.js",
+   "bytes": 1996
+  },
+  {
+   "pfad": "js/plugins/BildschirmFuellen.js",
+   "bytes": 1195
+  },
+  {
+   "pfad": "js/plugins/ButtonPicture.js",
+   "bytes": 3095
+  },
+  {
+   "pfad": "js/plugins/Fassung.js",
+   "bytes": 21253
+  },
+  {
+   "pfad": "js/plugins/GegnerBalken.js",
+   "bytes": 25458
+  },
+  {
+   "pfad": "js/plugins/GegnerSicht.js",
+   "bytes": 9417
+  },
+  {
+   "pfad": "js/plugins/GrafikOhneBeschleunigung.js",
+   "bytes": 3258
+  },
+  {
+   "pfad": "js/plugins/SpielstandDatei.js",
+   "bytes": 15507
+  },
+  {
+   "pfad": "js/plugins/TextPicture.js",
+   "bytes": 3940
+  },
+  {
+   "pfad": "js/plugins/UmgebungsKlang.js",
+   "bytes": 8352
+  },
+  {
+   "pfad": "js/plugins/ZonenStimmung.js",
+   "bytes": 8534
+  },
+  {
+   "pfad": "js/rmmz_core.js",
+   "bytes": 175058
+  },
+  {
+   "pfad": "js/rmmz_managers.js",
+   "bytes": 83392
+  },
+  {
+   "pfad": "js/rmmz_objects.js",
+   "bytes": 305529
+  },
+  {
+   "pfad": "js/rmmz_scenes.js",
+   "bytes": 109077
+  },
+  {
+   "pfad": "js/rmmz_sprites.js",
+   "bytes": 105220
+  },
+  {
+   "pfad": "js/rmmz_windows.js",
+   "bytes": 196433
+  },
+  {
+   "pfad": "lizenz.html",
+   "bytes": 15478
+  }
+ ]
+}
