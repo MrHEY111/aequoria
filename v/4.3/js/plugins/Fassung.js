@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v2.1 Webspiel in Versionsordnern: neue Version greift beim nächsten Start (ohne Neuladen, Hinweis nur auf Wunsch), Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“, Titelbefehl „Lizenz und Mitwirkende“.
+ * @plugindesc v2.2 Webspiel in Versionsordnern: neue Version greift beim nächsten Start (ohne Neuladen, Hinweis nur auf Wunsch), Umstellschritte für alte Spielstände, „Neu seit deinem letzten Spiel“, Titelbefehl „Lizenz und Datenschutz“.
  * @author F. Heyne, mit KI-Unterstützung
  *
  * @param fassung
@@ -60,9 +60,9 @@
  * @default
  *
  * @param lizenzBefehl
- * @text Titelbefehl für die Lizenzseite
- * @desc Letzter Befehl im Titelbild; öffnet die Lizenzseite in einem neuen Tab. Leer = kein Befehl.
- * @default Lizenz und Mitwirkende
+ * @text Titelbefehl für Lizenz und Datenschutz
+ * @desc Letzter Befehl im Titelbild; öffnet die Seite mit Lizenz und Datenschutz in einem neuen Tab. Leer = kein Befehl.
+ * @default Lizenz und Datenschutz
  *
  * @param lizenzDatei
  * @text Lizenzseite
@@ -108,7 +108,7 @@
  *    eigenen fassung.json. Spielstände liegen im Speicher des Browsers für die
  *    ganze Adresse (nicht für den Ordner) und gelten in jeder Version.
  * 3. Titelbild: unten rechts die Version und der Zusatz (Lizenzhinweis), als
- *    letzter Befehl „Lizenz und Mitwirkende“. Der Befehl öffnet lizenz.html
+ *    letzter Befehl „Lizenz und Datenschutz“. Der Befehl öffnet lizenz.html
  *    aus dem Wurzelordner in einem neuen Tab, direkt im Tasten- oder
  *    Klick-Ereignis (kein Pop-up-Blocker). Ohne Versionsordner (Original,
  *    heruntergeladene Kopie ohne v/) liegt lizenz.html neben index.html.
@@ -150,7 +150,7 @@ var Fassung = (() => {
   const HOECHSTENS = Math.max(1, Number(P.hoechstens || 5));
   const TITEL = String(P.titel || "true") === "true";
   const ZUSATZ = String(P.zusatz || "").trim();
-  const LIZENZ_BEFEHL = String(P.lizenzBefehl === undefined ? "Lizenz und Mitwirkende" : P.lizenzBefehl).trim();
+  const LIZENZ_BEFEHL = String(P.lizenzBefehl === undefined ? "Lizenz und Datenschutz" : P.lizenzBefehl).trim();
   const LIZENZ_DATEI = String(P.lizenzDatei || "lizenz.html");
   const NETZ = EIGENE > 0 && !Utils.isNwjs() && /^https?:$/.test(location.protocol);
 
@@ -414,7 +414,7 @@ var Fassung = (() => {
     this.addChild(zeile);
   };
 
-  // ---------- Titelbefehl „Lizenz und Mitwirkende“ ----------
+  // ---------- Titelbefehl „Lizenz und Datenschutz“ ----------
   const lizenz = { geoeffnet: 0 };
 
   function lizenzAdresse() {

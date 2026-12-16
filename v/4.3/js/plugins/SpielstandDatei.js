@@ -3,7 +3,7 @@
 //=============================================================================
 /*:
  * @target MZ
- * @plugindesc v1.1 Spielstand als Datei sichern und aus einer Datei laden – für Webspiele ohne Konto und ohne Server.
+ * @plugindesc v1.2 Spielstand als Datei sichern, aus einer Datei laden und alle Spielstände löschen – für Webspiele ohne Konto und ohne Server.
  * @author F. Heyne, mit KI-Unterstützung
  *
  * @param menuText
@@ -26,17 +26,28 @@
  * @desc txt lässt sich überall speichern, verschicken und hochladen.
  * @default txt
  *
+ * @param deleteText
+ * @text Eintrag in den Optionen (Titelbild)
+ * @desc Löscht nach einer Sicherheitsfrage alle Spielstände dieses Spiels in diesem Browser. Leer = kein Eintrag.
+ * @default Spielstände löschen
+ *
  * @help
  * Im Browser liegen Spielstände nur im Speicher dieses einen Browsers auf
  * diesem einen Gerät. Wer das Gerät wechselt, im privaten Fenster spielt oder
  * an einem Schul-Tablet sitzt, das sich zurücksetzt, verliert sie.
  *
- * Dieses Plugin ergänzt zwei Befehle:
+ * Dieses Plugin ergänzt drei Befehle:
  *  - im Spielmenü „Als Datei sichern“: lädt den aktuellen Stand als kleine
  *    Datei herunter (Download-Ordner);
  *  - im Titelbild „Aus Datei laden“: liest eine solche Datei wieder ein und
  *    setzt das Spiel dort fort. Der Stand wird dabei auch lokal gespeichert,
- *    damit „Fortsetzen“ auf dem neuen Gerät sofort geht.
+ *    damit „Fortsetzen“ auf dem neuen Gerät sofort geht;
+ *  - in den Optionen, wenn sie vom Titelbild aus geöffnet sind,
+ *    „Spielstände löschen“: entfernt nach einer Sicherheitsfrage alle
+ *    Spielstände dieses Spiels (auch den automatischen) aus diesem Browser.
+ *    Einstellungen, andere Spiele unter derselben Adresse und die Anmeldung
+ *    der Seite (etwa in Moodle) bleiben unberührt. Während eines laufenden
+ *    Spiels fehlt der Eintrag, weil das Spiel sonst gleich wieder speichert.
  *
  * Es werden keine Daten an einen Server geschickt. Die Datei enthält nur den
  * Spielstand (samt dem im Spiel gewählten Namen der Figur) und bleibt bei der
@@ -53,7 +64,7 @@
  * Das gilt für „Fortsetzen“ und für „Aus Datei laden“. Karten ohne die Notiz
  * verhalten sich wie bisher.
  *
- * Beide Dialoge sind echte HTML-Schaltflächen über dem Spiel: Dateiauswahl
+ * Alle Dialoge sind echte HTML-Schaltflächen über dem Spiel: Dateiauswahl
  * und Download brauchen in Browsern (vor allem auf Tablets) einen direkten
  * Tipp oder Klick und gehen aus dem Spiel heraus nicht zuverlässig.
  *
@@ -69,9 +80,10 @@
   const TITLE_TEXT = String(P.titleText || "Aus Datei laden");
   const FILE_PREFIX = String(P.filePrefix || "Spielstand");
   const FILE_EXT = String(P.fileExt || "txt").replace(/^\./, "");
+  const DELETE_TEXT = String(P.deleteText === undefined ? "Spielstände löschen" : P.deleteText).trim();
   const FORMAT = "rmmz-spielstand";
 
-  // Texte der beiden Dialoge
+  // Texte der Dialoge
   const T = {
     exportTitle: "Spielstand als Datei sichern",
     exportText: "Die Datei landet in deinem Download-Ordner. Bewahre sie gut auf – " +
@@ -81,6 +93,13 @@
     importTitle: "Spielstand aus Datei laden",
     importText: "Wähle die Datei, die du beim letzten Mal gesichert hast.",
     importButton: "Datei auswählen",
+    deleteTitle: "Alle Spielstände löschen?",
+    deleteText: "Alle Spielstände dieses Spiels in diesem Browser werden gelöscht, auch der " +
+      "automatische. Das lässt sich nicht rückgängig machen. Stände, die du als Datei " +
+      "gesichert hast, behältst du.",
+    deleteButton: "Alle löschen",
+    deleteDone: "Alle Spielstände sind gelöscht.",
+    errDelete: "Das Löschen hat nicht geklappt. Lade die Seite neu und versuche es noch einmal.",
     cancel: "Abbrechen",
     done: "Fertig",
     errNoSave: "Das ist keine Spielstand-Datei.",
@@ -167,6 +186,9 @@
 
   function openDialog(title, text) {
     if (current) current.close();
+    // Das Loslassen der Taste oder Maus, die den Dialog öffnet, kommt beim Spiel nicht mehr an.
+    Input.clear();
+    TouchInput.clear();
     const back = document.createElement("div");
     back.id = "spielstand-datei-dialog";
     back.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;z-index:1000;display:flex;" +
@@ -240,6 +262,8 @@
     };
     back.addEventListener("keydown", event => {
       if (event.key === "Escape") dialog.close();
+      // Eine noch gehaltene Eingabetaste drückt nicht gleich die erste Schaltfläche.
+      if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
     });
     document.body.append(back);
     current = dialog;
@@ -370,6 +394,89 @@
     }
   };
 
+  // ---------- Optionen (vom Titelbild aus): alle Spielstände löschen ----------
+  async function deleteAllSaves() {
+    const count = Math.max(DataManager.maxSavefiles(), (DataManager._globalInfo || []).length);
+    for (let id = 0; id < count; id++) {
+      if (DataManager.savefileExists(id)) await StorageManager.remove(DataManager.makeSavename(id));
+    }
+    if (StorageManager.exists("global")) await StorageManager.remove("global");
+    DataManager._globalInfo = [];
+    for (let id = 0; id < count; id++) {
+      if (DataManager.savefileExists(id)) throw new Error(T.errDelete);
+    }
+  }
+
+  const offersDelete = () => !!DELETE_TEXT && SceneManager.isPreviousScene(Scene_Title);
+
+  const _Window_Options_makeCommandList = Window_Options.prototype.makeCommandList;
+  Window_Options.prototype.makeCommandList = function () {
+    _Window_Options_makeCommandList.call(this);
+    if (offersDelete()) this.addCommand(DELETE_TEXT, "sdfDelete", DataManager.isAnySavefileExists());
+  };
+
+  const _Window_Options_statusText = Window_Options.prototype.statusText;
+  Window_Options.prototype.statusText = function (index) {
+    return this.commandSymbol(index) === "sdfDelete" ? "" : _Window_Options_statusText.call(this, index);
+  };
+
+  const _Window_Options_processOk = Window_Options.prototype.processOk;
+  Window_Options.prototype.processOk = function () {
+    if (this.currentSymbol() !== "sdfDelete") {
+      _Window_Options_processOk.call(this);
+    } else if (this.isCurrentItemEnabled()) {
+      this.playOkSound();
+      this.deactivate();
+      this.callHandler("sdfDelete");
+    } else {
+      this.playBuzzerSound();
+    }
+  };
+
+  // Links und rechts ändern Werte; bei diesem Eintrag gibt es keinen.
+  for (const name of ["cursorRight", "cursorLeft"]) {
+    const original = Window_Options.prototype[name];
+    Window_Options.prototype[name] = function (wrap) {
+      if (this.currentSymbol() !== "sdfDelete") original.call(this, wrap);
+    };
+  }
+
+  const _Scene_Options_maxCommands = Scene_Options.prototype.maxCommands;
+  Scene_Options.prototype.maxCommands = function () {
+    return _Scene_Options_maxCommands.call(this) + (offersDelete() ? 1 : 0);
+  };
+
+  const _Scene_Options_createOptionsWindow = Scene_Options.prototype.createOptionsWindow;
+  Scene_Options.prototype.createOptionsWindow = function () {
+    _Scene_Options_createOptionsWindow.call(this);
+    this._optionsWindow.setHandler("sdfDelete", this.commandSdfDelete.bind(this));
+  };
+
+  Scene_Options.prototype.commandSdfDelete = function () {
+    const dialog = openDialog(T.deleteTitle, T.deleteText);
+    const closeButton = dialog.addButton(T.cancel, () => dialog.close());
+    const button = dialog.addButton(T.deleteButton, () => {
+      button.disabled = true;
+      deleteAllSaves().then(() => {
+        dialog.setNote(T.deleteDone, true);
+        button.remove();
+        closeButton.textContent = T.done;
+        closeButton.focus();
+      }).catch(() => {
+        SoundManager.playBuzzer();
+        dialog.setNote(T.errDelete, false);
+        button.disabled = false;
+      });
+    });
+    button.style.background = "#8a2b2b";
+    button.style.borderColor = "#e89a9a";
+    dialog.onClose = () => {
+      this._optionsWindow.refresh();
+      this._optionsWindow.activate();
+    };
+    closeButton.focus();
+  };
+
   // ---------- Sicherer Punkt nach einer Spielaktualisierung ----------
   const _Scene_Load_reloadMapIfUpdated = Scene_Load.prototype.reloadMapIfUpdated;
   Scene_Load.prototype.reloadMapIfUpdated = function () {
@@ -392,5 +499,5 @@
   };
 
   // ---------- Für Tests (Konsole) ----------
-  window.SpielstandDatei = { makeFileText, parseFileText, fileName };
+  window.SpielstandDatei = { makeFileText, parseFileText, fileName, deleteAllSaves };
 })();

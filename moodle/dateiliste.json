@@ -1,10 +1,10 @@
 {
- "version": "4.2",
- "fassung": 15,
- "ordner": "moodle/4.2",
+ "version": "4.3",
+ "fassung": 16,
+ "ordner": "moodle/4.3",
  "hauptdatei": "index.html",
  "anzahl": 440,
- "bytes": 24101109,
+ "bytes": 24105967,
  "dateien": [
   {
    "pfad": "LICENSE.md",
@@ -1672,7 +1672,7 @@
   },
   {
    "pfad": "js/plugins.js",
-   "bytes": 3682
+   "bytes": 3747
   },
   {
    "pfad": "js/plugins/AequoriaKampf.js",
@@ -1724,7 +1724,7 @@
   },
   {
    "pfad": "js/plugins/SpielstandDatei.js",
-   "bytes": 15507
+   "bytes": 20417
   },
   {
    "pfad": "js/plugins/TextPicture.js",
@@ -1764,7 +1764,7 @@
   },
   {
    "pfad": "lizenz.html",
-   "bytes": 15478
+   "bytes": 15361
   }
  ]
 }
