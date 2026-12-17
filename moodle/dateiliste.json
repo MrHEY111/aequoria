@@ -1,10 +1,10 @@
 {
- "version": "4.3",
- "fassung": 16,
- "ordner": "moodle/4.3",
+ "version": "4.4",
+ "fassung": 17,
+ "ordner": "moodle/4.4",
  "hauptdatei": "index.html",
  "anzahl": 440,
- "bytes": 24105967,
+ "bytes": 24113712,
  "dateien": [
   {
    "pfad": "LICENSE.md",
@@ -620,7 +620,7 @@
   },
   {
    "pfad": "data/Map005.json",
-   "bytes": 55312
+   "bytes": 55412
   },
   {
    "pfad": "data/Map006.json",
@@ -1180,7 +1180,7 @@
   },
   {
    "pfad": "fassung.json",
-   "bytes": 1655
+   "bytes": 1780
   },
   {
    "pfad": "fonts/mplus-1m-regular.woff",
@@ -1672,7 +1672,7 @@
   },
   {
    "pfad": "js/plugins.js",
-   "bytes": 3747
+   "bytes": 3836
   },
   {
    "pfad": "js/plugins/AequoriaKampf.js",
@@ -1736,7 +1736,7 @@
   },
   {
    "pfad": "js/plugins/ZonenStimmung.js",
-   "bytes": 8534
+   "bytes": 15965
   },
   {
    "pfad": "js/rmmz_core.js",
